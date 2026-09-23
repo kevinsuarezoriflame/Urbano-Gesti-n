@@ -302,8 +302,174 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .issue-empty{padding:28px;text-align:center;color:#6B7280}
 @media(max-width:700px){.import-summary{grid-template-columns:1fr}}
 </style>
+
+<style id="urbano-map-ecuador-v1">
+.dashboard-map-card{padding:15px;margin-bottom:12px;border-color:#DEE2E6!important;background:linear-gradient(180deg,#FFFFFF 0%,#F8F9FA 100%)!important;box-shadow:0 6px 18px rgba(17,24,39,.045)!important}
+.dashboard-map-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}.dashboard-map-title h3{margin:0;font-size:14px}.dashboard-map-title p{margin:4px 0 0;color:#747B85;font-size:10.5px}.dashboard-map-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.dashboard-map-actions .btn.active{background:#FFF1F2;border-color:#E5A1A5;color:#9F1F25}.dashboard-map-layout{display:grid;grid-template-columns:minmax(520px,1.45fr) minmax(300px,.75fr);gap:12px;align-items:stretch}.ecuador-map-panel,.province-rank-panel{border:1px solid #E0E3E7;border-radius:12px;background:#FFFFFF;padding:12px}.ecuador-map-wrap{position:relative;min-height:480px;border-radius:10px;background:radial-gradient(circle at 48% 42%,#FFFFFF 0%,#F8F9FA 60%,#F1F3F5 100%);overflow:hidden}.ecuador-map-svg{width:100%;height:480px;display:block}.ecuador-map-svg .ec-prov{stroke:#FFFFFF;stroke-width:1.5;vector-effect:non-scaling-stroke;cursor:pointer;transition:opacity .14s ease,filter .14s ease,stroke .14s ease}.ecuador-map-svg .ec-prov:hover{stroke:#8F151B;stroke-width:2.3;filter:drop-shadow(0 3px 4px rgba(31,41,55,.15))}.ecuador-map-svg .ec-prov.active{stroke:#7E1117;stroke-width:3;filter:drop-shadow(0 4px 5px rgba(126,17,23,.2))}.ecuador-map-svg .ec-prov.muted{opacity:.28}.ecuador-map-svg .ec-zero{fill:#E9ECEF!important}.ecuador-map-loading{height:480px;display:flex;align-items:center;justify-content:center;text-align:center;color:#7B818A;font-size:11px;padding:30px}.ecuador-map-error strong{display:block;color:#454B54;margin-bottom:5px}.ecuador-map-tooltip{position:absolute;z-index:6;display:none;pointer-events:none;min-width:145px;max-width:220px;background:rgba(32,35,40,.96);color:#fff;border-radius:9px;padding:8px 10px;font-size:10.5px;line-height:1.45;box-shadow:0 12px 28px rgba(0,0,0,.22)}.ecuador-map-tooltip.show{display:block}.ecuador-map-tooltip b{font-size:12px}.map-legend{display:flex;justify-content:flex-end;align-items:center;gap:7px;margin-top:8px;color:#747B85;font-size:9.5px}.map-legend-scale{width:142px;height:10px;border:1px solid #E0E3E7;border-radius:999px;background:linear-gradient(90deg,#F4F5F6 0%,#F5D0D2 28%,#E98B91 62%,#C51F27 100%)}.map-source-note{margin-top:6px;text-align:right;color:#A0A5AD;font-size:8.5px}.province-rank-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}.province-rank-head strong{font-size:12px}.province-rank-head span{font-size:9.5px;color:#7B818A}.province-rank-list{display:flex;flex-direction:column;gap:6px;max-height:475px;overflow:auto;padding-right:2px}.province-rank-row{border:1px solid #E5E7EB;background:#fff;border-radius:9px;padding:7px 8px;display:grid;grid-template-columns:25px minmax(0,1fr) 44px 47px;gap:7px;align-items:center;text-align:left;width:100%;transition:.14s}.province-rank-row:hover{border-color:#DA8F94;background:#FFF8F8}.province-rank-row.active{background:#FFF0F1;border-color:#C83B43}.province-rank-pos{width:22px;height:22px;border-radius:999px;background:#F1F2F4;color:#646B75;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900}.province-rank-name{font-size:10px;font-weight:800;color:#343A43;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.province-rank-num{font-size:10.5px;font-weight:900;text-align:right}.province-rank-pct{font-size:9.5px;font-weight:900;color:#9A2228;text-align:right}.province-rank-bar{grid-column:2/-1;height:6px;background:#ECEEF0;border-radius:999px;overflow:hidden}.province-rank-bar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#E5A0A4,#D92C34)}.dashboard-bottom-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.dashboard-bottom-grid .chart{min-height:255px}.dashboard-bottom-grid .effect-card .big{font-size:50px}.dashboard-bottom-grid .effect-card .lbl{font-size:20px}.dashboard-bottom-grid .effect-card .meta{font-size:15px}.province-filter-note{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:999px;background:#FFF0F1;color:#9E1C22;font-size:9.5px;font-weight:800;border:1px solid #F0B5B8}
+@media(max-width:1180px){.dashboard-map-layout{grid-template-columns:1fr}.ecuador-map-wrap,.ecuador-map-loading{min-height:430px}.ecuador-map-svg{height:430px}.province-rank-list{max-height:320px}.dashboard-bottom-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.dashboard-map-head{flex-direction:column}.dashboard-map-layout{grid-template-columns:1fr}.ecuador-map-wrap,.ecuador-map-loading{min-height:360px}.ecuador-map-svg{height:360px}.dashboard-bottom-grid{grid-template-columns:1fr}.dashboard-map-card{padding:10px}.ecuador-map-panel,.province-rank-panel{padding:9px}}
+</style>
+
+
+<style id="urbano-map-modelo-laar">
+.laar-dashboard-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:12px;
+  align-items:stretch;
+}
+.laar-province-card,.laar-time-card,.laar-claims-card,.laar-effect-card{
+  min-width:0;
+}
+.laar-province-card{
+  padding:14px 15px 12px;
+  min-height:460px;
+}
+.laar-province-card>h3,.laar-time-card>h3,.laar-claims-card>h3{
+  margin:0 0 11px;
+  font-size:14px;
+}
+.province-mini-kpis{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:7px;
+  margin-bottom:10px;
+}
+.province-mini-kpi{
+  border:1px solid #F0E2E3;
+  background:#FFF8F8;
+  border-radius:9px;
+  padding:10px 11px;
+  min-height:50px;
+}
+.province-mini-kpi span{
+  display:block;
+  color:#7B6C6D;
+  font-size:9px;
+  margin-bottom:4px;
+}
+.province-mini-kpi strong{
+  display:block;
+  color:#21252A;
+  font-size:15px;
+  line-height:1.1;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.province-card-caption{
+  font-size:10px;
+  color:#666D76;
+  margin:2px 0 8px;
+}
+.laar-province-content{
+  display:grid;
+  grid-template-columns:minmax(230px,.92fr) minmax(250px,1.08fr);
+  gap:12px;
+  align-items:start;
+}
+.laar-map-column,.laar-rank-column{min-width:0}
+.ecuador-map-wrap{
+  position:relative;
+  min-height:285px!important;
+  height:285px;
+  border-radius:8px;
+  background:#fff;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.ecuador-map-svg{
+  width:min(100%,300px)!important;
+  height:285px!important;
+  display:block;
+  margin:0 auto;
+}
+.ecuador-map-loading{
+  height:285px!important;
+  min-height:285px!important;
+}
+.laar-map-legend{
+  justify-content:flex-start!important;
+  gap:6px!important;
+  margin-top:5px!important;
+  font-size:8.5px!important;
+}
+.laar-map-legend .map-legend-scale{
+  width:auto!important;
+  flex:1;
+  max-width:180px;
+  height:8px!important;
+}
+.map-source-note{
+  text-align:left!important;
+  margin-top:5px!important;
+  font-size:8.2px!important;
+}
+.province-rank-head{
+  margin:2px 0 7px!important;
+}
+.province-rank-head strong{font-size:12px!important}
+.province-rank-head span{font-size:9px!important}
+.province-rank-list{
+  max-height:296px!important;
+  overflow:auto;
+  gap:0!important;
+  border-top:1px solid #E7E9EC;
+}
+.province-rank-row{
+  border:0!important;
+  border-radius:0!important;
+  border-bottom:1px solid #E7E9EC!important;
+  padding:6px 4px!important;
+  grid-template-columns:minmax(0,1fr) 50px 48px!important;
+  gap:7px!important;
+  box-shadow:none!important;
+}
+.province-rank-row:hover{background:#FFF7F7!important}
+.province-rank-row.active{background:#FFF0F1!important}
+.province-rank-pos,.province-rank-bar{display:none!important}
+.province-rank-name{font-size:9.5px!important}
+.province-rank-num{font-size:9.5px!important}
+.province-rank-pct{font-size:9.5px!important}
+.province-text-action{
+  border:0;
+  background:transparent;
+  padding:7px 0 0;
+  font:inherit;
+  font-size:10px;
+  color:#333940;
+  cursor:pointer;
+  text-align:left;
+}
+.province-text-action:hover{text-decoration:underline}
+.province-text-action.danger{color:#A71920;margin-left:12px}
+.laar-time-card{
+  min-height:460px;
+  padding:14px 15px;
+}
+.laar-time-card .bars{margin-top:14px}
+.laar-claims-card,.laar-effect-card{
+  min-height:300px;
+}
+.laar-effect-card .big{font-size:54px}
+.laar-effect-card .lbl{font-size:23px}
+.laar-effect-card .meta{font-size:16px}
+@media(max-width:1150px){
+  .laar-dashboard-grid{grid-template-columns:1fr}
+  .laar-province-content{grid-template-columns:minmax(260px,.9fr) minmax(300px,1.1fr)}
+}
+@media(max-width:760px){
+  .province-mini-kpis{grid-template-columns:1fr}
+  .laar-province-content{grid-template-columns:1fr}
+  .ecuador-map-wrap{height:320px;min-height:320px!important}
+  .ecuador-map-svg{height:310px!important}
+}
+</style>
+
 </head>
-<body data-app-version="bases-estable-v1">
+<body data-app-version="urbano-mapa-modelo-laar-v1">
 
 
 
@@ -349,17 +515,78 @@ button:disabled{opacity:.6;cursor:not-allowed}
       </section>
 
       <section class="page" id="page-dashboard">
-        <div class="section-head"><div><h2>Dashboard</h2></div><div class="actions"><select class="select" style="width:155px" id="dashMonth"></select><button class="btn ghost-red" id="closeMonth">📌 Cerrar mes</button></div></div>
+        <div class="section-head">
+          <div><h2>Dashboard</h2></div>
+          <div class="actions">
+            <select class="select" style="width:155px" id="dashMonth"></select>
+            <span class="province-filter-note" id="provinceFilterNote" style="display:none"></span>
+            <button class="btn ghost-red" id="closeMonth">📌 Cerrar mes</button>
+          </div>
+        </div>
+
         <div class="kpi-grid">
           <div class="card kpi"><button class="kpi-action" id="openDailyOrdersChart" title="Ver pedidos cargados por día">📈</button><div class="label">Pedidos cargados</div><div class="value" id="kTotal">0</div><div class="hint">base total</div></div>
           <div class="card kpi"><div class="label">Entregados</div><div class="value" id="kDelivered">0</div><div class="hint" id="kDeliveredPct">0% del total</div></div>
           <div class="card kpi"><div class="label">No entregados</div><div class="value" id="kPending">0</div><div class="hint" id="kPendingPct">0% del total</div></div>
           <div class="card kpi effectiveness-kpi"><div class="label">Efectividad</div><div class="value" id="kEff">0%</div><div class="hint">entregados / total</div></div>
         </div>
-        <div class="channel-grid"><div class="card channel"><div><b id="cHD">0</b><br><span>HOME DELIVERY</span></div><span class="badge b-red">HD</span></div><div class="card channel"><div><b id="cPUP">0</b><br><span>AGENCIAS URBANO / RETIROS</span></div><span class="badge b-blue">PUP</span></div><div class="card channel"><div><b id="cSPO">0</b><br><span>SERVICE POINT</span></div><span class="badge b-gray">SPO</span></div></div>
-        <div class="chart-grid"><div class="card chart"><h3>Pedidos por Provincia</h3><div class="bars" id="chartProvince"></div></div><div class="card chart"><h3>Entregas por Tiempo</h3><div class="bars" id="chartTime"></div></div><div class="card chart"><h3>Clasificación / Claims</h3><div class="bars" id="chartClaims"></div></div><div class="card chart effect-card"><div id="chartEffect"></div></div></div>
-      </section>
 
+        <div class="channel-grid">
+          <div class="card channel"><div><b id="cHD">0</b><br><span>HOME DELIVERY</span></div><span class="badge b-red">HD</span></div>
+          <div class="card channel"><div><b id="cPUP">0</b><br><span>AGENCIAS URBANO / RETIROS</span></div><span class="badge b-blue">PUP</span></div>
+          <div class="card channel"><div><b id="cSPO">0</b><br><span>SERVICE POINT</span></div><span class="badge b-gray">SPO</span></div>
+        </div>
+
+        <div class="laar-dashboard-grid">
+          <div class="card laar-province-card">
+            <h3>Pedidos por Provincia</h3>
+
+            <div class="province-mini-kpis">
+              <div class="province-mini-kpi"><span>Provincias con pedidos</span><strong id="mapProvinceCount">0</strong></div>
+              <div class="province-mini-kpi"><span>Top provincia</span><strong id="mapTopProvince">-</strong></div>
+              <div class="province-mini-kpi"><span>Mayor participación</span><strong id="mapTopShare">0%</strong></div>
+            </div>
+
+            <div class="province-card-caption">Todas las provincias</div>
+
+            <div class="laar-province-content">
+              <div class="laar-map-column">
+                <div class="ecuador-map-wrap" id="ecuadorMapWrap">
+                  <div class="ecuador-map-loading" id="ecuadorMapLoading">Cargando mapa de Ecuador…</div>
+                  <div class="ecuador-map-tooltip" id="ecuadorMapTooltip"></div>
+                </div>
+                <div class="map-legend laar-map-legend"><span>Menor volumen</span><span class="map-legend-scale"></span><span>Mayor volumen</span></div>
+                <div class="map-source-note">Gris: sin pedidos · Haz clic en una provincia para filtrar.</div>
+              </div>
+
+              <div class="laar-rank-column">
+                <div class="province-rank-head">
+                  <strong id="provinceRankTitle">Top 10 provincias</strong>
+                  <span id="provinceRankMeta">0 provincias</span>
+                </div>
+                <div class="province-rank-list" id="provinceRankList"></div>
+                <button class="province-text-action" id="provinceAll">Ver todas las provincias</button>
+                <button class="province-text-action" id="provinceTop10" style="display:none">Ver Top 10</button>
+                <button class="province-text-action danger" id="provinceClear" style="display:none">Quitar filtro de provincia</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card chart laar-time-card">
+            <h3>Entregas por Tiempo</h3>
+            <div class="bars" id="chartTime"></div>
+          </div>
+
+          <div class="card chart laar-claims-card">
+            <h3>Clasificación / Claims</h3>
+            <div class="bars" id="chartClaims"></div>
+          </div>
+
+          <div class="card chart effect-card laar-effect-card">
+            <div id="chartEffect"></div>
+          </div>
+        </div>
+      </section>
       <section class="page" id="page-bases">
         <div class="section-head"><div><h2>Pegar bases</h2></div><div class="actions"><button class="btn" id="undoLastLoad">↶ Deshacer última carga</button></div></div>
         <div class="card"><div class="tabs"><button class="tab active" data-tab="oriflame">1. Base Oriflame</button><button class="tab" data-tab="urbano">2. Base Urbano</button><button class="tab" data-tab="tc">3. Total Control / TCIII</button></div>
@@ -455,6 +682,7 @@ const DEFAULT_CLAIMS=[
 ];
 const initialState={orders:[],claims:DEFAULT_CLAIMS,responsibles:[],defaultResponsible:'',holidays:[],pupDays:1,closedMonths:[],lastLoads:{oriflame:'',urbano:'',tc:''}};
 let state=loadState(); let selected=new Set(); let modalGuide=null; let socioGuide=null; let statusEditGuide=null; let sortState={key:'guideDate',dir:'desc'}; let pendingFirst=false; let onlyUngestioned=false; let staged={oriflame:null,urbano:null,tc:null};
+let dashboardProvinceFilter=''; let dashboardProvinceView='top10'; let ecuadorGeoJSON=null; let ecuadorGeoJSONPromise=null;
 let importControl={oriflame:{issues:[],updated:0,created:0,rejected:0,duplicates:0,fileName:''}};
 const $=id=>document.getElementById(id); const $$=sel=>Array.from(document.querySelectorAll(sel));
 function loadState(){try{const x=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');return {...structuredClone(initialState),...(x||{}),lastLoads:{...initialState.lastLoads,...((x||{}).lastLoads||{})}}}catch(e){return structuredClone(initialState)}}
@@ -1175,7 +1403,34 @@ function dailyReceivedSeries(){const m=$('dashMonth').value;const arr=state.orde
 function buildLineChartSvg(series){const width=920,height=360,pad={t:30,r:28,b:52,l:46};const plotW=width-pad.l-pad.r,plotH=height-pad.t-pad.b;const max=Math.max(...series.map(x=>x[1]),1);const min=0;const yTicks=5;const x=i=>pad.l+(series.length===1?plotW/2:(plotW/(series.length-1))*i);const y=v=>pad.t+plotH-((v-min)/(max-min||1))*plotH;let svg=`<div class="line-wrap"><svg viewBox="0 0 ${width} ${height}" class="line-chart-svg" role="img" aria-label="Gráfico lineal de pedidos recibidos por día">`;for(let i=0;i<=yTicks;i++){const val=min+((max-min)/yTicks)*i;const yy=pad.t+plotH-(plotH/yTicks)*i;svg+=`<line x1="${pad.l}" y1="${yy}" x2="${width-pad.r}" y2="${yy}" class="line-grid"></line><text x="${pad.l-10}" y="${yy+4}" text-anchor="end" class="line-ylabel">${Math.round(val)}</text>`}svg+=`<line x1="${pad.l}" y1="${pad.t+plotH}" x2="${width-pad.r}" y2="${pad.t+plotH}" class="line-axis"></line><line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${pad.t+plotH}" class="line-axis"></line>`;const pts=series.map((row,i)=>`${x(i)},${y(row[1])}`).join(' ');svg+=`<polyline points="${pts}" class="line-path"></polyline>`;series.forEach((row,i)=>{const xx=x(i),yy=y(row[1]),lbl=fmtDate(row[0]).slice(0,5);svg+=`<circle cx="${xx}" cy="${yy}" r="5" class="line-point"></circle><text x="${xx}" y="${yy-14}" text-anchor="middle" class="line-label">${row[1]}</text><text x="${xx}" y="${height-18}" text-anchor="middle" class="line-xlabel">${lbl}</text>`});svg+='</svg></div>';return svg}
 function openDailyOrdersChart(){const series=dailyReceivedSeries();$('dailyChartTitle').textContent='Pedidos cargados por día · FECHA GUIA';if(!series.length){$('dailyChartSummary').innerHTML='';$('dailyChartBody').innerHTML='<div class="empty" style="padding:34px 0">Sin información</div>';$('dailyChartModal').classList.add('show');return}const total=series.reduce((a,[,n])=>a+n,0);const maxRow=series.reduce((a,b)=>a[1]>=b[1]?a:b);$('dailyChartSummary').innerHTML=`<div class="mini-stat">${series.length} días con carga</div><div class="mini-stat">${total} pedidos del período</div><div class="mini-stat">Pico: ${maxRow[1]} pedidos · ${fmtDate(maxRow[0])}</div>`;$('dailyChartBody').innerHTML=buildLineChartSvg(series);$('dailyChartModal').classList.add('show')}
 function closeDailyOrdersChart(){$('dailyChartModal').classList.remove('show')}
-function renderDashboard(){addMonthsToSelect();const m=$('dashMonth').value;const arr=state.orders.filter(o=>!m||monthKey(o.guideDate)===m);const total=arr.length,delivered=arr.filter(o=>deliveredState(o)==='ENTREGADO'),del=delivered.length,pend=total-del,eff=total?del/total*100:0;$('kTotal').textContent=total;$('kDelivered').textContent=del;$('kPending').textContent=pend;$('kEff').textContent=`${eff.toFixed(1)}%`;$('kDeliveredPct').textContent=`${total?(del/total*100).toFixed(1):0}% del total`;$('kPendingPct').textContent=`${total?(pend/total*100).toFixed(1):0}% del total`;$('cHD').textContent=arr.filter(o=>o.channel==='HD').length;$('cPUP').textContent=arr.filter(o=>o.channel==='PUP').length;$('cSPO').textContent=arr.filter(o=>o.channel==='SPO').length;renderBars('chartProvince',groupCount(arr,o=>o.province||o.city||'SIN PROVINCIA'),10,total);const time={'<24h':0,'24h':0,'48h':0,'72h':0,'>72h':0};delivered.forEach(o=>{const d=orderDays(o);time[d===0?'<24h':d===1?'24h':d===2?'48h':d===3?'72h':'>72h']++});renderBars('chartTime',Object.entries(time),10,Math.max(del,1));renderBars('chartClaims',groupCount(arr.filter(o=>o.claim),o=>o.claim),8,total);const managed=arr.filter(o=>norm(o.management)).length;$('chartEffect').innerHTML=`<div><div class="big">${eff.toFixed(1)}%</div><div class="lbl">EFECTIVIDAD POR TIEMPO</div><div class="meta">${managed} pedidos con gestión registrada</div></div>`;$('closeMonth').textContent=state.closedMonths.includes(m)?'✓ Mes cerrado':'📌 Cerrar mes';$('closeMonth').disabled=!m}
+const ECUADOR_MAP_URL='https://raw.githubusercontent.com/zpio/Mapa-Ecuador/main/ec-all.geo.json';
+const ECUADOR_PROVINCES=['AZUAY','BOLIVAR','CANAR','CARCHI','CHIMBORAZO','COTOPAXI','EL ORO','ESMERALDAS','GALAPAGOS','GUAYAS','IMBABURA','LOJA','LOS RIOS','MANABI','MORONA SANTIAGO','NAPO','ORELLANA','PASTAZA','PICHINCHA','SANTA ELENA','SANTO DOMINGO DE LOS TSACHILAS','SUCUMBIOS','TUNGURAHUA','ZAMORA CHINCHIPE'];
+const PROVINCE_DISPLAY={'AZUAY':'Azuay','BOLIVAR':'Bolívar','CANAR':'Cañar','CARCHI':'Carchi','CHIMBORAZO':'Chimborazo','COTOPAXI':'Cotopaxi','EL ORO':'El Oro','ESMERALDAS':'Esmeraldas','GALAPAGOS':'Galápagos','GUAYAS':'Guayas','IMBABURA':'Imbabura','LOJA':'Loja','LOS RIOS':'Los Ríos','MANABI':'Manabí','MORONA SANTIAGO':'Morona Santiago','NAPO':'Napo','ORELLANA':'Orellana','PASTAZA':'Pastaza','PICHINCHA':'Pichincha','SANTA ELENA':'Santa Elena','SANTO DOMINGO DE LOS TSACHILAS':'Santo Domingo de los Tsáchilas','SUCUMBIOS':'Sucumbíos','TUNGURAHUA':'Tungurahua','ZAMORA CHINCHIPE':'Zamora Chinchipe'};
+const PROVINCE_ALIAS={'BOLIVAR':'BOLIVAR','BOLÍVAR':'BOLIVAR','CANAR':'CANAR','CAÑAR':'CANAR','GALAPAGOS':'GALAPAGOS','GALÁPAGOS':'GALAPAGOS','LOS RIOS':'LOS RIOS','LOS RÍOS':'LOS RIOS','MANABI':'MANABI','MANABÍ':'MANABI','MORONA SANTIAGO':'MORONA SANTIAGO','SANTO DOMINGO DE LOS TSACHILAS':'SANTO DOMINGO DE LOS TSACHILAS','SANTO DOMINGO DE LOS TSÁCHILAS':'SANTO DOMINGO DE LOS TSACHILAS','SANTO DOMINGO':'SANTO DOMINGO DE LOS TSACHILAS','STO DOMINGO':'SANTO DOMINGO DE LOS TSACHILAS','SUCUMBIOS':'SUCUMBIOS','SUCUMBÍOS':'SUCUMBIOS','ZAMORA CHINCHIPE':'ZAMORA CHINCHIPE'};
+function canonicalProvince(v){let s=normKey(v);if(!s)return'SIN PROVINCIA';s=s.replace(/^PROVINCIA DE /,'').replace(/^PROVINCIA DEL /,'');if(PROVINCE_ALIAS[s])return PROVINCE_ALIAS[s];for(const p of ECUADOR_PROVINCES){if(s===p||s.includes(p)||p.includes(s))return p}return s}
+function provinceDisplay(v){return PROVINCE_DISPLAY[v]||String(v||'').toLowerCase().replace(/\b\w/g,m=>m.toUpperCase())}
+function provinceStats(arr){const m={};arr.forEach(o=>{const p=canonicalProvince(o.province||o.city);if(p&&p!=='SIN PROVINCIA')m[p]=(m[p]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+function colorMix(a,b,t){const A=a.match(/\w\w/g).map(x=>parseInt(x,16)),B=b.match(/\w\w/g).map(x=>parseInt(x,16));return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')}
+function provinceFill(v,max){if(!v)return'#E9ECEF';const t=Math.max(.12,Math.min(1,v/Math.max(1,max)));return colorMix('f6d5d7','c91f27',t)}
+function formatProvincePct(v){return `${v.toFixed(v>0&&v<1?1:0)}%`}
+function loadEcuadorGeoJSON(){if(ecuadorGeoJSON)return Promise.resolve(ecuadorGeoJSON);if(ecuadorGeoJSONPromise)return ecuadorGeoJSONPromise;ecuadorGeoJSONPromise=fetch(ECUADOR_MAP_URL,{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error(`HTTP ${r.status}`);return r.json()}).then(j=>{ecuadorGeoJSON=j;return j}).catch(err=>{console.warn('Mapa Ecuador no disponible',err);throw err}).finally(()=>{ecuadorGeoJSONPromise=null});return ecuadorGeoJSONPromise}
+function featureProvinceName(f){const p=f?.properties||{};return canonicalProvince(p.name||p.NAME_1||p.province||p.Provincia||p['name-es']||p['hc-key']||'')}
+function geometryPoints(g){const pts=[];if(!g)return pts;const walk=x=>{if(!Array.isArray(x))return;if(x.length>=2&&typeof x[0]==='number'&&typeof x[1]==='number'){pts.push(x);return}x.forEach(walk)};walk(g.coordinates);return pts}
+function featurePolygons(g){if(!g)return[];if(g.type==='Polygon')return[g.coordinates];if(g.type==='MultiPolygon')return g.coordinates;return[]}
+function bboxOfFeatures(features){let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;features.forEach(f=>geometryPoints(f.geometry).forEach(([x,y])=>{if(Number.isFinite(x)&&Number.isFinite(y)){minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y)}}));return[minX,minY,maxX,maxY]}
+function projector(bbox,rect){const[minX,minY,maxX,maxY]=bbox,dx=Math.max(1e-9,maxX-minX),dy=Math.max(1e-9,maxY-minY),scale=Math.min(rect.w/dx,rect.h/dy),usedW=dx*scale,usedH=dy*scale,ox=rect.x+(rect.w-usedW)/2-minX*scale,oy=rect.y+(rect.h-usedH)/2+maxY*scale;return([x,y])=>[ox+x*scale,oy-y*scale]}
+function polygonPath(poly,project){return poly.map(ring=>{if(!ring?.length)return'';return ring.map((pt,i)=>{const[x,y]=project(pt);return`${i?'L':'M'}${x.toFixed(2)} ${y.toFixed(2)}`}).join(' ')+' Z'}).join(' ')}
+function renderEcuadorMap(stats,totalBase){const wrap=$('ecuadorMapWrap');if(!wrap)return;const countMap=Object.fromEntries(stats);const max=Math.max(1,...ECUADOR_PROVINCES.map(p=>countMap[p]||0));if(!ecuadorGeoJSON){wrap.innerHTML='<div class="ecuador-map-loading" id="ecuadorMapLoading">Cargando mapa de Ecuador…</div><div class="ecuador-map-tooltip" id="ecuadorMapTooltip"></div>';loadEcuadorGeoJSON().then(()=>renderDashboard()).catch(()=>{wrap.innerHTML='<div class="ecuador-map-loading ecuador-map-error"><div><strong>No pude cargar el mapa base.</strong>La tabla de provincias sigue disponible y el Dashboard continúa funcionando.</div></div>'});return}
+const features=(ecuadorGeoJSON.features||[]).filter(f=>f?.geometry);const gal=features.filter(f=>featureProvinceName(f)==='GALAPAGOS');const mainland=features.filter(f=>featureProvinceName(f)!=='GALAPAGOS');if(!mainland.length){wrap.innerHTML='<div class="ecuador-map-loading ecuador-map-error"><div><strong>Mapa no reconocido.</strong>La tabla de provincias sigue disponible.</div></div>';return}
+const mainProj=projector(bboxOfFeatures(mainland),{x:145,y:18,w:515,h:565});const galProj=gal.length?projector(bboxOfFeatures(gal),{x:12,y:245,w:120,h:170}):null;let paths='';[...mainland,...gal].forEach(f=>{const p=featureProvinceName(f);if(!p)return;const v=countMap[p]||0;const pct=totalBase?v/totalBase*100:0;const project=p==='GALAPAGOS'&&galProj?galProj:mainProj;const d=featurePolygons(f.geometry).map(poly=>polygonPath(poly,project)).join(' ');const active=dashboardProvinceFilter===p,muted=dashboardProvinceFilter&&dashboardProvinceFilter!==p;paths+=`<path class="ec-prov ${v?'':'ec-zero'} ${active?'active':''} ${muted?'muted':''}" data-province="${esc(p)}" data-count="${v}" data-pct="${pct}" d="${d}" fill="${provinceFill(v,max)}"></path>`});wrap.innerHTML=`<svg class="ecuador-map-svg" viewBox="0 0 680 610" role="img" aria-label="Mapa de pedidos por provincia de Ecuador"><g>${paths}</g></svg><div class="ecuador-map-tooltip" id="ecuadorMapTooltip"></div>`;const tip=$('ecuadorMapTooltip');const svg=wrap.querySelector('svg');svg.addEventListener('mousemove',e=>{const path=e.target.closest?.('.ec-prov');if(!path){tip.classList.remove('show');return}const p=path.dataset.province,v=Number(path.dataset.count||0),pct=Number(path.dataset.pct||0),r=wrap.getBoundingClientRect();tip.innerHTML=`<b>${esc(provinceDisplay(p))}</b><br>Pedidos: <strong>${v}</strong><br>% del total: <strong>${formatProvincePct(pct)}</strong>`;tip.style.left=Math.max(8,Math.min(r.width-220,e.clientX-r.left+12))+'px';tip.style.top=Math.max(8,Math.min(r.height-70,e.clientY-r.top+12))+'px';tip.classList.add('show')});svg.addEventListener('mouseleave',()=>tip.classList.remove('show'));svg.addEventListener('click',e=>{const path=e.target.closest?.('.ec-prov');if(!path)return;const p=path.dataset.province;dashboardProvinceFilter=dashboardProvinceFilter===p?'':p;renderDashboard()})}
+function renderProvinceRank(stats,totalBase){const list=$('provinceRankList');if(!list)return;const rows=dashboardProvinceView==='all'?stats:stats.slice(0,10),max=Math.max(1,...stats.map(x=>x[1]),1);$('provinceRankTitle').textContent=dashboardProvinceView==='all'?'Todas las provincias':'Top 10 provincias';$('provinceRankMeta').textContent=`${stats.length} con pedidos`;list.innerHTML=rows.length?rows.map(([p,v],i)=>{const pct=totalBase?v/totalBase*100:0;return`<button class="province-rank-row ${dashboardProvinceFilter===p?'active':''}" data-province="${esc(p)}"><span class="province-rank-pos">${i+1}</span><span class="province-rank-name" title="${esc(provinceDisplay(p))}">${esc(provinceDisplay(p))}</span><span class="province-rank-num">${v}</span><span class="province-rank-pct">${formatProvincePct(pct)}</span><span class="province-rank-bar"><span style="width:${Math.max(3,v/max*100)}%"></span></span></button>`}).join(''):'<div class="empty" style="padding:28px 8px">Sin información</div>';$$('#provinceRankList .province-rank-row').forEach(b=>b.onclick=()=>{const p=b.dataset.province;dashboardProvinceFilter=dashboardProvinceFilter===p?'':p;renderDashboard()})}
+function renderDashboard(){addMonthsToSelect();const m=$('dashMonth').value;const monthArr=state.orders.filter(o=>!m||monthKey(o.guideDate)===m);const stats=provinceStats(monthArr);const available=new Set(stats.map(x=>x[0]));if(dashboardProvinceFilter&&!available.has(dashboardProvinceFilter))dashboardProvinceFilter='';const arr=dashboardProvinceFilter?monthArr.filter(o=>canonicalProvince(o.province||o.city)===dashboardProvinceFilter):monthArr;const total=arr.length,delivered=arr.filter(o=>deliveredState(o)==='ENTREGADO'),del=delivered.length,pend=total-del,eff=total?del/total*100:0;$('kTotal').textContent=total;$('kDelivered').textContent=del;$('kPending').textContent=pend;$('kEff').textContent=`${eff.toFixed(1)}%`;$('kDeliveredPct').textContent=`${total?(del/total*100).toFixed(1):0}% del total`;$('kPendingPct').textContent=`${total?(pend/total*100).toFixed(1):0}% del total`;$('cHD').textContent=arr.filter(o=>o.channel==='HD').length;$('cPUP').textContent=arr.filter(o=>o.channel==='PUP').length;$('cSPO').textContent=arr.filter(o=>o.channel==='SPO').length;renderEcuadorMap(stats,monthArr.length);renderProvinceRank(stats,monthArr.length);
+const topProv=stats[0]||['',0];
+$('mapProvinceCount').textContent=stats.length;
+$('mapTopProvince').textContent=topProv[0]?provinceDisplay(topProv[0]).toUpperCase():'-';
+$('mapTopShare').textContent=monthArr.length?formatProvincePct((topProv[1]/monthArr.length)*100):'0%';
+$('provinceAll').style.display=dashboardProvinceView==='all'?'none':'inline-block';
+$('provinceTop10').style.display=dashboardProvinceView==='top10'?'none':'inline-block';const note=$('provinceFilterNote');if(dashboardProvinceFilter){note.style.display='inline-flex';note.textContent=`Provincia: ${provinceDisplay(dashboardProvinceFilter)}`;$('provinceClear').style.display='inline-flex'}else{note.style.display='none';$('provinceClear').style.display='none'}$('provinceTop10').classList.toggle('active',dashboardProvinceView==='top10');$('provinceAll').classList.toggle('active',dashboardProvinceView==='all');const time={'<24h':0,'24h':0,'48h':0,'72h':0,'>72h':0};delivered.forEach(o=>{const d=orderDays(o);time[d===0?'<24h':d===1?'24h':d===2?'48h':d===3?'72h':'>72h']++});renderBars('chartTime',Object.entries(time),10,Math.max(del,1));renderBars('chartClaims',groupCount(arr.filter(o=>o.claim),o=>o.claim),8,total);const managed=arr.filter(o=>norm(o.management)).length;$('chartEffect').innerHTML=`<div><div class="big">${eff.toFixed(1)}%</div><div class="lbl">EFECTIVIDAD POR TIEMPO</div><div class="meta">${managed} pedidos con gestión registrada${dashboardProvinceFilter?`<br><span style="font-size:11px;color:#747B85">${esc(provinceDisplay(dashboardProvinceFilter))}</span>`:''}</div></div>`;$('closeMonth').textContent=state.closedMonths.includes(m)?'✓ Mes cerrado':'📌 Cerrar mes';$('closeMonth').disabled=!m}
 function groupCount(arr,fn){const m={};arr.forEach(x=>{const k=fn(x)||'SIN DATO';m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
 function renderBars(id,data,limit=10,totalBase=null){data=data.slice?data.slice(0,limit):data;const base=totalBase||data.reduce((a,x)=>a+Number(x[1]||0),0)||1;const max=Math.max(1,...data.map(x=>x[1]));$(id).innerHTML=data.length?data.map(([k,v])=>{const pct=base?((v/base)*100):0;return `<div class="bar-row"><div class="bar-label" title="${esc(k)}">${esc(k)}</div><div class="bar-value">${v}</div><div class="bar-track"><div class="bar-fill" style="width:${Math.max(2,v/max*100)}%"></div><span class="pct">${pct.toFixed(pct<1&&pct>0?1:0)}%</span></div></div>`}).join(''):'<div class="empty" style="padding:34px 0">Sin información</div>'}
 function renderEffect(arr){const g={};arr.forEach(o=>{const k=isoDate(o.guideDate);if(!k)return;g[k]=g[k]||{t:0,d:0};g[k].t++;if(deliveredState(o)==='ENTREGADO')g[k].d++});const rows=Object.entries(g).sort((a,b)=>a[0].localeCompare(b[0])).slice(-14);$('chartEffect').innerHTML=rows.length?rows.map(([d,x])=>{const pct=x.t?x.d/x.t*100:0;return `<div class="timeline-row"><span>${fmtDate(d).slice(0,5)}</span><div class="timeline-track"><div class="timeline-delivered" style="width:${pct}%"></div></div><b>${pct.toFixed(0)}%</b></div>`}).join(''):'<div class="empty" style="padding:34px 0">Sin información</div>'}
@@ -1286,7 +1541,7 @@ $('modalClose').onclick=closeModal;$('modalCancel').onclick=closeModal;$('modalS
 // Settings
 $('addClaim').onclick=()=>{const v=norm($('newClaim').value).toUpperCase();if(!v)return;if(!state.claims.includes(v))state.claims.push(v);$('newClaim').value='';saveState();refreshAll();toast('Claim agregado.');window.UrbanoFirebase?.saveConfig().catch(()=>{})};$('addHoliday').onclick=()=>{const v=$('holidayDate').value;if(v&&!state.holidays.includes(v))state.holidays.push(v);$('holidayDate').value='';saveState();refreshAll();window.UrbanoFirebase?.saveConfig().catch(()=>{})};$('savePupDays').onclick=()=>{state.pupDays=Math.max(0,Number($('pupDays').value||0));saveState();toast('Regla PUP guardada.');window.UrbanoFirebase?.saveConfig().catch(()=>{})};$('exportBackup').onclick=backup;$('importBackup').onchange=e=>e.target.files[0]&&importBackup(e.target.files[0]);$('deleteOpen').onclick=()=>{if(confirm('¿Borrar todos los pedidos NO ENTREGADOS? Esta acción no se puede deshacer.')){state.orders=state.orders.filter(o=>deliveredState(o)==='ENTREGADO');selected.clear();saveState();refreshAll();toast('Pedidos abiertos eliminados.','warn')}};$('deleteAll').onclick=()=>{if(confirm('¿Borrar TODA la base local de Urbano?')){state=structuredClone(initialState);selected.clear();saveState();refreshAll();toast('Base local eliminada.','warn')}};
 // Dashboard
-$('dashMonth').onchange=()=>{const m=$('dashMonth').value;if(window.UrbanoFirebase){window.UrbanoFirebase.ensureSelection(m).then(()=>renderDashboard()).catch(()=>renderDashboard())}else renderDashboard()};$('closeMonth').onclick=()=>{const m=$('dashMonth').value;if(!m)return;if(state.closedMonths.includes(m)){if(confirm(`¿Reabrir ${monthLabel(m)}?`))state.closedMonths=state.closedMonths.filter(x=>x!==m)}else{if(confirm(`¿Cerrar ${monthLabel(m)}? Los pedidos no se borrarán.`))state.closedMonths.push(m)}saveState();renderDashboard();window.UrbanoFirebase?.saveConfig().catch(()=>{})};
+$('dashMonth').onchange=()=>{const m=$('dashMonth').value;if(window.UrbanoFirebase){window.UrbanoFirebase.ensureSelection(m).then(()=>renderDashboard()).catch(()=>renderDashboard())}else renderDashboard()};$('closeMonth').onclick=()=>{const m=$('dashMonth').value;if(!m)return;if(state.closedMonths.includes(m)){if(confirm(`¿Reabrir ${monthLabel(m)}?`))state.closedMonths=state.closedMonths.filter(x=>x!==m)}else{if(confirm(`¿Cerrar ${monthLabel(m)}? Los pedidos no se borrarán.`))state.closedMonths.push(m)}saveState();renderDashboard();window.UrbanoFirebase?.saveConfig().catch(()=>{})};$('provinceTop10').onclick=()=>{dashboardProvinceView='top10';renderDashboard()};$('provinceAll').onclick=()=>{dashboardProvinceView='all';renderDashboard()};$('provinceClear').onclick=()=>{dashboardProvinceFilter='';renderDashboard()};$('provinceFilterNote').onclick=()=>{dashboardProvinceFilter='';renderDashboard()};
 // Clock
 setInterval(()=>{$('clock').textContent=new Date().toLocaleString('es-EC',{dateStyle:'medium',timeStyle:'short'})},1000);window.addEventListener('resize',()=>setTimeout(syncTableScrollbar,80));
 
