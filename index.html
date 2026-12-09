@@ -468,8 +468,95 @@ button:disabled{opacity:.6;cursor:not-allowed}
 }
 </style>
 
+
+
+<style id="priority-72h-style">
+.promise-strip{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:0 0 10px;
+  padding:8px 10px;
+  border:1px solid #E1E4E8;
+  border-radius:12px;
+  background:#fff;
+}
+.promise-title{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:10px;font-weight:900;color:#353A40;
+  white-space:nowrap;margin-right:2px
+}
+.promise-title .clock{font-size:12px}
+.promise-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  min-height:32px;padding:6px 10px;border-radius:10px;
+  border:1px solid #DDE1E5;background:#fff;color:#505761;
+  font:inherit;font-size:9.5px;font-weight:800;cursor:pointer;
+  transition:.14s ease;white-space:nowrap
+}
+.promise-pill:hover{transform:translateY(-1px)}
+.promise-pill strong{font-size:15px;line-height:1}
+.promise-pill.all{background:#F7F8F9}
+.promise-pill.ontime{background:#ECF8F2;border-color:#CBE8D8;color:#16804E}
+.promise-pill.warning{background:#FFF7DA;border-color:#EEDDA2;color:#8A6500}
+.promise-pill.overdue{background:#FFF1E7;border-color:#F0D4BE;color:#A7581C}
+.promise-pill.critical{background:#FFF0F1;border-color:#EAB8BC;color:#B32129}
+.promise-pill.active{box-shadow:inset 0 0 0 2px currentColor}
+.promise-note{margin-left:auto;font-size:8.5px;color:#7A818A;white-space:nowrap}
+
+.promise-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  border-radius:8px;padding:4px 7px;font-size:8.5px;font-weight:900;
+  white-space:nowrap;border:1px solid transparent
+}
+.promise-badge.ontime{background:#EAF7F0;border-color:#C8E5D5;color:#157B4B}
+.promise-badge.warning{background:#FFF5CF;border-color:#EEDB94;color:#8A6400}
+.promise-badge.overdue{background:#FFF0E4;border-color:#EBCFB8;color:#A45A20}
+.promise-badge.critical{background:#FDE8EA;border-color:#E8B4B8;color:#B32129}
+.data-table tr.promise-row-warning td{background:#FFFCF5}
+.data-table tr.promise-row-overdue td{background:#FFFAF7}
+.data-table tr.promise-row-critical td{background:#FFF7F7}
+
+.priority-alert{
+  display:grid;
+  grid-template-columns:minmax(240px,1.35fr) repeat(3,minmax(105px,.42fr)) auto;
+  gap:10px;align-items:stretch;margin-bottom:12px;padding:12px 14px;
+  border:1px solid #E5D9DA;background:linear-gradient(90deg,#FFF8F8 0%,#FAF7F7 62%,#F7F7F8 100%);
+  box-shadow:0 6px 18px rgba(17,24,39,.04)
+}
+.priority-alert-main{display:flex;align-items:center;gap:11px;min-width:0}
+.priority-alert-icon{width:40px;height:40px;border-radius:12px;background:#FBE4E5;color:#A71920;display:flex;align-items:center;justify-content:center;font-size:20px;flex:0 0 auto}
+.priority-alert-title{font-size:13px;font-weight:900;color:#282D33}
+.priority-alert-sub{font-size:10px;color:#707781;margin-top:3px;line-height:1.35}
+.priority-metric{border:1px solid #E6E8EB;border-radius:11px;background:#fff;padding:8px 10px;display:flex;flex-direction:column;justify-content:center}
+.priority-metric span{font-size:8.5px;text-transform:uppercase;font-weight:900;color:#757C86}
+.priority-metric strong{font-size:19px;line-height:1.05;margin-top:3px;color:#252A30}
+.priority-metric.risk{background:#FFF9E9;border-color:#EFE0B3}
+.priority-metric.risk strong{color:#8B6400}
+.priority-metric.overdue{background:#FFF3EA;border-color:#EFD3BF}
+.priority-metric.overdue strong{color:#A7581C}
+.priority-metric.critical{background:#FDE9EA;border-color:#E6A8AC}
+.priority-metric.critical strong{color:#92151C}
+.priority-alert-action{display:flex;align-items:center}
+.priority-alert-action .btn{white-space:nowrap}
+
+@media(max-width:1150px){
+  .promise-note{width:100%;margin-left:0}
+  .priority-alert{grid-template-columns:1fr repeat(3,minmax(95px,.35fr))}
+  .priority-alert-action{grid-column:1/-1;justify-content:flex-end}
+}
+@media(max-width:760px){
+  .promise-strip{align-items:stretch}
+  .promise-pill{flex:1 1 calc(50% - 8px);justify-content:center}
+  .promise-title,.promise-note{width:100%}
+  .priority-alert{grid-template-columns:1fr}
+  .priority-alert-action{grid-column:auto}
+}
+</style>
+
 </head>
-<body data-app-version="urbano-mapa-modelo-laar-v1">
+<body data-app-version="urbano-promesa-servientrega-v2">
 
 
 
@@ -496,6 +583,15 @@ button:disabled{opacity:.6;cursor:not-allowed}
       <section class="page active" id="page-pedidos">
         <div class="section-head"><div><h2>Pedidos</h2></div><div class="actions"><button class="btn" id="exportOrders">⬇ Excel</button></div></div>
         <div class="quickbar"><div class="quick-left"><button class="btn small filter-toggle" id="toggleFilters">▾ Filtros</button><button class="btn small" id="clearFilters">Limpiar filtros</button></div><div class="quick-right"><span class="summary-mini" id="visibleCount">0 pedidos</span></div></div>
+        <div class="promise-strip" id="promiseStrip">
+          <div class="promise-title"><span class="clock">⏱</span> Promesa 3 días</div>
+          <button class="promise-pill all active" data-promise=""><span>Todos</span></button>
+          <button class="promise-pill ontime" data-promise="ontime"><strong id="promiseOnTimeCount">0</strong><span>En plazo · 0–1 días</span></button>
+          <button class="promise-pill warning" data-promise="warning"><strong id="promiseWarningCount">0</strong><span>Por vencer · 2 días</span></button>
+          <button class="promise-pill overdue" data-promise="overdue"><strong id="promiseOverdueCount">0</strong><span>Vencidos · 3 días</span></button>
+          <button class="promise-pill critical" data-promise="critical"><strong id="promiseCriticalCount">0</strong><span>Críticos · 4 días o más</span></button>
+          <span class="promise-note">Días calendario · solo pedidos no entregados</span>
+        </div>
         <div class="card filter-panel" id="filterPanel">
           <div class="filters">
             <div class="field"><label>Mes</label><select class="select" id="fMonth" autocomplete="off"></select></div>
@@ -510,7 +606,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
           </div>
         </div>
         <div class="card table-card"><div class="table-shell"><div class="table-scroll" id="tableScroll"><table class="data-table" id="ordersTable"><thead><tr>
-          <th class="sticky-1 sortable" data-sort="guide">No guía</th><th class="sticky-2">Guía Urbano</th><th class="sortable" data-sort="guideDate">Fecha guía</th><th>Cod distr.</th><th>Nombre destinatario</th><th>Barrio</th><th>Dirección envío</th><th>Referencia</th><th>Celular</th><th class="sortable" data-sort="order">Número de orden</th><th>Ciudad</th><th>Peso</th><th>Promesa de entrega</th><th>Courier</th><th class="sortable" data-sort="channel">Canal</th><th class="sortable" data-sort="visits">Visitas</th><th class="sortable" data-sort="status">Estado</th><th>Fecha entrega</th><th class="sortable" data-sort="days">Días <span class="sort-indicator" id="daysSortIcon">↕</span></th><th>Gestión</th><th>Clasificación / Claims</th>
+          <th class="sticky-1 sortable" data-sort="guide">No guía</th><th class="sticky-2">Guía Urbano</th><th class="sortable" data-sort="guideDate">Fecha guía</th><th>Cod distr.</th><th>Nombre destinatario</th><th>Barrio</th><th>Dirección envío</th><th>Referencia</th><th>Celular</th><th class="sortable" data-sort="order">Número de orden</th><th>Ciudad</th><th>Peso</th><th>Promesa de entrega</th><th>Courier</th><th class="sortable" data-sort="channel">Canal</th><th class="sortable" data-sort="visits">Visitas</th><th>Prioridad</th><th class="sortable" data-sort="status">Estado</th><th>Fecha entrega</th><th class="sortable" data-sort="days">Días <span class="sort-indicator" id="daysSortIcon">↕</span></th><th>Gestión</th><th>Clasificación / Claims</th>
         </tr></thead><tbody id="ordersBody"></tbody></table><div class="empty" id="ordersEmpty"><strong>Aún no hay pedidos</strong></div></div><div class="h-scroll" id="tableHScroll"><div class="h-scroll-rail" id="tableHScrollRail"><div class="h-scroll-thumb" id="tableHScrollThumb"></div></div></div></div></div>
       </section>
 
@@ -535,6 +631,20 @@ button:disabled{opacity:.6;cursor:not-allowed}
           <div class="card channel"><div><b id="cHD">0</b><br><span>HOME DELIVERY</span></div><span class="badge b-red">HD</span></div>
           <div class="card channel"><div><b id="cPUP">0</b><br><span>AGENCIAS URBANO / RETIROS</span></div><span class="badge b-blue">PUP</span></div>
           <div class="card channel"><div><b id="cSPO">0</b><br><span>SERVICE POINT</span></div><span class="badge b-gray">SPO</span></div>
+        </div>
+
+        <div class="card priority-alert" id="priority72Alert">
+          <div class="priority-alert-main">
+            <div class="priority-alert-icon">⏱</div>
+            <div>
+              <div class="priority-alert-title">Prioridad 3 días</div>
+              <div class="priority-alert-sub">Pedidos no entregados clasificados según la promesa de 3 días calendario.</div>
+            </div>
+          </div>
+          <div class="priority-metric risk"><span>Por vencer · Día 2</span><strong id="pRisk">0</strong></div>
+          <div class="priority-metric overdue"><span>Vencidos · Día 3</span><strong id="pOverdue">0</strong></div>
+          <div class="priority-metric critical"><span>Críticos · 4 días o más</span><strong id="pCritical">0</strong></div>
+          <div class="priority-alert-action"><button class="btn ghost-red" id="openPriority72">Ver pedidos prioritarios</button></div>
         </div>
 
         <div class="laar-dashboard-grid">
@@ -588,7 +698,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
         </div>
       </section>
       <section class="page" id="page-bases">
-        <div class="section-head"><div><h2>Pegar bases</h2></div><div class="actions"><button class="btn" id="undoLastLoad">↶ Deshacer última carga</button></div></div>
+        <div class="section-head"><div><h2>Pegar bases</h2></div><div class="actions"><button class="btn" id="undoLastLoad">↶ Deshacer última carga</button><button class="btn ghost-red" id="repairTcPollution">🛡 Detectar y reparar TCIII</button></div></div>
         <div class="card"><div class="tabs"><button class="tab active" data-tab="oriflame">1. Base Oriflame</button><button class="tab" data-tab="urbano">2. Base Urbano</button><button class="tab" data-tab="tc">3. Total Control / TCIII</button></div>
           <div class="base-panel active" id="tab-oriflame"><div class="base-grid"><div><textarea class="paste-box" id="pasteOriflame" placeholder="Pega aquí encabezados + filas desde Excel..."></textarea></div><div class="upload-zone"><h4>Archivo Excel</h4><input class="file-input" type="file" id="fileOriflame" accept=".xlsx,.xls,.xlsm,.csv,.txt"><div class="last-load" id="lastOriflame">Sin cargas registradas.</div><div style="margin-top:12px"><button class="btn primary" id="processOriflame">Procesar Base Oriflame</button><button class="btn import-issues-btn" id="viewOriflameIssues" disabled>Ver incidencias (0)</button></div></div></div></div>
           <div class="base-panel" id="tab-urbano"><div class="base-grid"><div><textarea class="paste-box" id="pasteUrbano" placeholder="Pega aquí URBANO DATA..."></textarea></div><div class="upload-zone"><h4>Archivo Urbano</h4><input class="file-input" type="file" id="fileUrbano" accept=".xlsx,.xls,.xlsm,.csv,.txt"><div class="last-load" id="lastUrbano">Sin cargas registradas.</div><div style="margin-top:12px"><button class="btn primary" id="processUrbano">Actualizar status Urbano</button></div></div></div></div>
@@ -604,6 +714,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
           <div class="card setting"><h3>Regla PUP</h3><div class="inline-form"><input class="input" type="number" min="0" max="15" id="pupDays" style="max-width:130px"><button class="btn primary" id="savePupDays">Guardar</button></div></div>
           <div class="card setting"><h3>Respaldo local</h3><div class="actions"><button class="btn" id="exportBackup">⬇ Exportar respaldo</button><label class="btn">⬆ Importar respaldo<input type="file" id="importBackup" accept=".json" hidden></label></div><div class="last-load" id="storageInfo"></div></div>
           <div class="card setting danger-zone"><h3>Datos locales</h3><div class="actions"><button class="btn danger" id="deleteOpen">Borrar pedidos no entregados</button><button class="btn danger" id="deleteAll">Borrar toda la base local</button></div></div>
+          <div class="card setting danger-zone"><h3>Eliminar mes completo</h3><div class="inline-form"><select class="select" id="deleteMonthSelect" style="min-width:190px"></select><button class="btn danger" id="deleteMonthBtn">Borrar mes de Firebase</button></div><div class="last-load" id="deleteMonthInfo">Elimina todos los pedidos del mes seleccionado en esta PC y en Firebase.</div></div>
         </div>
       </section>
     </div>
@@ -681,7 +792,7 @@ const DEFAULT_CLAIMS=[
 'DIRECCION INCORRECTA','CELULAR INCORRECTO','CAMBIO A PUP','FUERA DE COBERTURA','CAMBIO DE DIRECCIÓN','ZONA PELIGROSA','CLIENTE NO RETIRA','DEVOLUCION AL REMITENTE','CLIENTE NO DESEA RECIBIR','DIRECCION INSUFICIENTE','CLIENTE NO CONTESTA','TRAYECTO ESPECIAL','NO HAY QUIEN RECIBA','NOVEDAD URBANO','EXTRAVIADO-ROBADO','REMPLAZO DE GUIA URBANO','FERIADO NACIONAL','CIERRES DE VIAS','BLOQUEOS DE VIAS','CLIENTE DE VACACIONES','TOQUE DE QUEDA'
 ];
 const initialState={orders:[],claims:DEFAULT_CLAIMS,responsibles:[],defaultResponsible:'',holidays:[],pupDays:1,closedMonths:[],lastLoads:{oriflame:'',urbano:'',tc:''}};
-let state=loadState(); let selected=new Set(); let modalGuide=null; let socioGuide=null; let statusEditGuide=null; let sortState={key:'guideDate',dir:'desc'}; let pendingFirst=false; let onlyUngestioned=false; let staged={oriflame:null,urbano:null,tc:null};
+let state=loadState(); let selected=new Set(); let modalGuide=null; let socioGuide=null; let statusEditGuide=null; let sortState={key:'guideDate',dir:'desc'}; let pendingFirst=false; let onlyUngestioned=false; let staged={oriflame:null,urbano:null,tc:null}; let promiseFilter='';
 let dashboardProvinceFilter=''; let dashboardProvinceView='top10'; let ecuadorGeoJSON=null; let ecuadorGeoJSONPromise=null;
 let importControl={oriflame:{issues:[],updated:0,created:0,rejected:0,duplicates:0,fileName:''}};
 const $=id=>document.getElementById(id); const $$=sel=>Array.from(document.querySelectorAll(sel));
@@ -702,7 +813,7 @@ function saveState(){
 }
 const UNDO_KEY='urbano_oriflame_undo_v1';
 function snapshotBeforeLoad(){try{localStorage.setItem(UNDO_KEY,JSON.stringify(state))}catch(e){console.warn('Sin espacio para respaldo local de deshacer.',e)}}
-function undoLastLoad(){try{const raw=localStorage.getItem(UNDO_KEY);if(!raw)return toast('No hay una carga anterior para deshacer.','warn');const prev=JSON.parse(raw);if(!prev||!Array.isArray(prev.orders))throw Error();state={...structuredClone(initialState),...prev,lastLoads:{...initialState.lastLoads,...(prev.lastLoads||{})}};saveState();localStorage.removeItem(UNDO_KEY);toast('Última carga deshecha.');refreshAll();window.UrbanoFirebase?.syncMonths(window.UrbanoApp?.getLoadedMonths?.()||[]).catch(()=>{})}catch(e){toast('No pude recuperar la carga anterior.','bad')}}
+function undoLastLoad(){try{const raw=localStorage.getItem(UNDO_KEY);if(!raw)return toast('No hay una carga anterior para deshacer.','warn');const prev=JSON.parse(raw);if(!prev||!Array.isArray(prev.orders))throw Error();state={...structuredClone(initialState),...prev,lastLoads:{...initialState.lastLoads,...(prev.lastLoads||{})}};saveState();localStorage.removeItem(UNDO_KEY);toast('Última carga deshecha. Restaurando Firebase con el respaldo anterior.');refreshAll();window.UrbanoFirebase?.syncMonths(window.UrbanoApp?.getLoadedMonths?.()||[]).catch(()=>{})}catch(e){toast('No pude recuperar la carga anterior.','bad')}}
 
 function toast(msg,type='ok'){const el=document.createElement('div');el.className='toast '+type;el.textContent=msg;$('toasts').appendChild(el);setTimeout(()=>el.remove(),3200)}
 function esc(v){return String(v??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
@@ -751,7 +862,7 @@ function looksLikeOriflameDataRow(row){
   const d=isoDate(cleanCell(row[1]));
   const cod=norm(cleanCell(row[2])).replace(/\\.0$/,'');
   const name=norm(cleanCell(row[3]));
-  return /^4\\d{9,12}$/.test(g)&&!!d&&/^\\d+$/.test(cod)&&name.length>=3;
+  return /^419\d{8}$/.test(g)&&!!d&&/^\d+$/.test(cod)&&name.length>=3;
 }
 function inferOriflameRows(aoa){
   const clean=(aoa||[]).filter(r=>Array.isArray(r)&&r.some(v=>norm(cleanCell(v))!==''));
@@ -773,6 +884,193 @@ function inferOriflameRows(aoa){
   return rows;
 }
 
+
+function headerSet(headers){
+  return new Set((headers||[]).map(normKey).filter(Boolean));
+}
+function headerHas(set,...variants){
+  return variants.some(v=>{
+    const n=normKey(v);
+    return set.has(n);
+  });
+}
+function detectBaseType(rows){
+  const h=headerSet(rows?.__headers||[]);
+  if(!h.size)return'unknown';
+
+  let tc=0, urbano=0, oriflame=0;
+
+  if(headerHas(h,'SERVICE_CENTRE','SERVICE CENTRE'))tc++;
+  if(headerHas(h,'INVO_NUMBER','INVO NUMBER'))tc++;
+  if(headerHas(h,'WAYBILL_NUMBER','WAYBILL NUMBER'))tc++;
+  if(headerHas(h,'SOCIO','CODIGO SOCIO','CÓDIGO SOCIO'))tc++;
+  if(headerHas(h,'NOMBRE_SOCIO','NOMBRE SOCIO'))tc++;
+  if(headerHas(h,'TELEFONO_SOCIO','TELEFONO SOCIO'))tc++;
+
+  if(headerHas(h,'CODIGO REFERENCIA','CÓDIGO REFERENCIA'))urbano+=2;
+  if(headerHas(h,'ESTADO ACTUAL'))urbano+=2;
+  if(headerHas(h,'DETALLE ESTADO'))urbano++;
+  if(headerHas(h,'FECHA ESTADO'))urbano++;
+  if(headerHas(h,'NRO VISITAS','NUMERO VISITAS'))urbano++;
+  if(headerHas(h,'ARRIBO DESTINO'))urbano++;
+
+  if(headerHas(h,'NO GUIA','NO GUÍA'))oriflame+=2;
+  if(headerHas(h,'FECHA GUIA','FECHA GUÍA'))oriflame+=2;
+  if(headerHas(h,'COD DISTR.','COD DISTR','COD DISTRIBUIDOR'))oriflame++;
+  if(headerHas(h,'NOMBRE DESTINATARIO'))oriflame+=2;
+  if(headerHas(h,'DIRECCION ENVIO','DIRECCIÓN ENVIO'))oriflame++;
+  if(headerHas(h,'NUMERO DE ORDEN','NÚMERO DE ORDEN'))oriflame++;
+  if(headerHas(h,'PROMESA DE ENTREGA'))oriflame++;
+
+  const ranked=[['tc',tc],['urbano',urbano],['oriflame',oriflame]].sort((a,b)=>b[1]-a[1]);
+  if(ranked[0][1]<3)return'unknown';
+  if(ranked[0][1]===ranked[1][1])return'unknown';
+  return ranked[0][0];
+}
+function baseTypeLabel(type){
+  return {oriflame:'Base Oriflame',urbano:'Base Urbano',tc:'Total Control / TCIII',unknown:'base no reconocida'}[type]||type;
+}
+function oriflameIntegrity(rows){
+  const total=rows?.length||0;
+  if(!total)return{ok:false,total,ratio:0,valid:0,guide419:0,date:0,recipient:0,address:0,order:0};
+
+  let guide419=0,date=0,recipient=0,address=0,order=0,valid=0;
+  rows.forEach(r=>{
+    const guide=normGuide(get(r,'NO GUIA','NO GUÍA','GUIA','GUÍA','WAYBILL_NUMBER','WAYBILL NUMBER','WAYBILL','AWB'));
+    const hasGuide=/^419\d{8}$/.test(guide);
+    const hasDate=!!isoDate(get(r,'FECHA GUIA','FECHA GUÍA','FECHA_GUIA','AWB_DATE','AWB DATE','WAYBILL_DATE','WAYBILL DATE'));
+    const hasRecipient=!!norm(get(r,'NOMBRE DESTINATARIO','NOMBRE_DESTINATARIO','DESTINATARIO','CONSIGNEE'));
+    const hasAddress=!!norm(get(r,'DIRECCION ENVIO','DIRECCIÓN ENVIO','DIRECCION DE ENTREGA','ADDRESS'));
+    const hasOrder=!!norm(get(r,'NUMERO DE ORDEN','NÚMERO DE ORDEN','INVO_NUMBER','INVO NUMBER','ORDER_NUMBER'));
+
+    if(hasGuide)guide419++;
+    if(hasDate)date++;
+    if(hasRecipient)recipient++;
+    if(hasAddress)address++;
+    if(hasOrder)order++;
+    if(hasGuide&&hasDate&&hasRecipient&&hasOrder)valid++;
+  });
+
+  const ratio=valid/total;
+  const ok=ratio>=0.90 && guide419/total>=0.95 && date/total>=0.90 && recipient/total>=0.90 && order/total>=0.90;
+  return{ok,total,ratio,valid,guide419,date,recipient,address,order};
+}
+function validateBaseSlot(type,rows){
+  const detected=detectBaseType(rows);
+
+  if(detected!=='unknown'&&detected!==type){
+    return{
+      ok:false,
+      detected,
+      message:`ARCHIVO BLOQUEADO: esta estructura corresponde a ${baseTypeLabel(detected)}, no a ${baseTypeLabel(type)}.`
+    };
+  }
+
+  if(type==='oriflame'){
+    const x=oriflameIntegrity(rows);
+    if(!x.ok){
+      return{
+        ok:false,
+        detected:detected==='unknown'?'unknown':detected,
+        message:`BASE ORIFLAME BLOQUEADA: integridad insuficiente. Guías 419: ${x.guide419}/${x.total} · Fecha: ${x.date}/${x.total} · Destinatario: ${x.recipient}/${x.total} · Orden: ${x.order}/${x.total}.`
+      };
+    }
+  }
+
+  return{ok:true,detected};
+}
+function tcPollutionCandidates(){
+  const invalid=[];
+  const suspicious419=[];
+
+  state.orders.forEach(o=>{
+    const guide=normGuide(o.guide);
+    const is419=/^419\d{8}$/.test(guide);
+
+    const noRecipient=!norm(o.recipient);
+    const noAddress=!norm(o.address);
+    const noMaster=noRecipient&&noAddress;
+
+    // Seguro para borrar:
+    // dentro de esta web, una guía maestra Oriflame debe ser 419xxxxxxxx.
+    // Si además no tiene destinatario ni dirección, fue creada por una base incorrecta.
+    if(guide && !is419 && noMaster){
+      invalid.push(o);
+      return;
+    }
+
+    // NO borrar automáticamente: puede ser una guía real que TCIII pisó parcialmente.
+    // Se restaura volviendo a cargar la Base Oriflame correcta.
+    if(is419 && noMaster){
+      suspicious419.push(o);
+    }
+  });
+
+  return{invalid,suspicious419};
+}
+async function repairTcPollution(){
+  const scan=tcPollutionCandidates();
+  const suspects=scan.invalid;
+  const suspicious419=scan.suspicious419;
+
+  if(!suspects.length){
+    const extra=suspicious419.length
+      ? ` Sí encontré ${suspicious419.length} guías 419 con datos maestros vacíos; esas no se borran automáticamente. Vuelve a cargar la Base Oriflame correcta para restaurarlas.`
+      : '';
+    toast(`No encontré registros NO-419 seguros para eliminar.${extra}`,'warn');
+    return;
+  }
+
+  const monthCounts={};
+  suspects.forEach(o=>{
+    const m=monthKey(o.guideDate)||'SIN MES';
+    monthCounts[m]=(monthCounts[m]||0)+1;
+  });
+  const detail=Object.entries(monthCounts)
+    .map(([m,n])=>`${m==='SIN MES'?'Sin mes':monthLabel(m)}: ${n}`)
+    .join('\n');
+
+  const sample=suspects.slice(0,8).map(o=>`• ${o.guide}`).join('\n');
+  const more=suspects.length>8?`\n… y ${suspects.length-8} más`:'';
+
+  const ok=confirm(
+    `REPARACIÓN TCIII\n\n`+
+    `Registros seguros para eliminar: ${suspects.length}\n`+
+    `${detail}\n\n`+
+    `Ejemplos:\n${sample}${more}\n\n`+
+    (suspicious419.length
+      ? `Además hay ${suspicious419.length} guías 419 con datos maestros vacíos. NO se borrarán; se restauran al volver a cargar la Base Oriflame correcta.\n\n`
+      : '')+
+    `Se hará respaldo antes de eliminar y luego se sincronizará Firebase.\n\n¿Continuar?`
+  );
+  if(!ok)return;
+
+  snapshotBeforeLoad();
+
+  const removeGuides=new Set(suspects.map(o=>normGuide(o.guide)));
+  const affected=[...new Set(suspects.map(o=>monthKey(o.guideDate)).filter(Boolean))];
+
+  state.orders=state.orders.filter(o=>!removeGuides.has(normGuide(o.guide)));
+
+  saveState();
+  refreshAll();
+
+  try{
+    if(window.UrbanoFirebase&&affected.length){
+      await window.UrbanoFirebase.ensureAuthReady();
+      await window.UrbanoFirebase.syncMonths(affected);
+    }
+
+    const restoreText=suspicious419.length
+      ? ` Quedan ${suspicious419.length} guías 419 para restaurar cargando nuevamente la Base Oriflame correcta.`
+      : '';
+
+    toast(`${suspects.length} registros contaminados eliminados y Firebase actualizado.${restoreText}`);
+  }catch(error){
+    console.error(error);
+    toast(`${suspects.length} registros contaminados eliminados localmente, pero Firebase no confirmó la sincronización.`,'bad');
+  }
+}
 function headerScore(row,type=''){
   const keys=(row||[]).map(normKey);
   const sets={
@@ -835,6 +1133,68 @@ function rowsFromAOA(aoa,type=''){
   return rows;
 }
 function parseDelimited(text,type=''){text=String(text||'').trim();if(!text)return[];const lines=text.split(/\r?\n/).filter(x=>x.trim()!=='');if(!lines.length)return[];const sample=lines.slice(0,8).join('\n');const delimiter=sample.includes('\t')?'\t':(sample.includes(';')?';':',');const parseLine=line=>{if(delimiter==='\t')return line.split('\t');let out=[],cur='',q=false;for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'){if(q&&line[i+1]==='"'){cur+='"';i++}else q=!q}else if(ch===delimiter&&!q){out.push(cur);cur=''}else cur+=ch}out.push(cur);return out};return rowsFromAOA(lines.map(parseLine),type)}
+
+function scoreRawHeader(row){
+  const h=new Set((row||[]).map(normKey).filter(Boolean));
+  const has=(...xs)=>xs.some(x=>h.has(normKey(x)));
+
+  let tc=0,urbano=0,oriflame=0;
+
+  // TCIII / Total Control
+  if(has('WAYBILL NUMBER','WAYBILL_NUMBER'))tc+=4;
+  if(has('INVO NUMBER','INVO_NUMBER'))tc+=3;
+  if(has('SERVICE CENTRE','SERVICE_CENTRE'))tc+=3;
+  if(has('SOCIO','CODIGO SOCIO','CÓDIGO SOCIO'))tc+=3;
+  if(has('NOMBRE SOCIO','NOMBRE_SOCIO'))tc+=2;
+  if(has('TELEFONO SOCIO','TELEFONO_SOCIO'))tc+=2;
+
+  // Urbano courier
+  if(has('CODIGO REFERENCIA','CÓDIGO REFERENCIA'))urbano+=5;
+  if(has('ESTADO ACTUAL'))urbano+=4;
+  if(has('DETALLE ESTADO'))urbano+=2;
+  if(has('FECHA ESTADO'))urbano+=2;
+  if(has('NRO VISITAS','NUMERO VISITAS'))urbano+=2;
+  if(has('ARRIBO DESTINO'))urbano+=2;
+
+  // Oriflame master
+  if(has('NO GUIA','NO GUÍA'))oriflame+=5;
+  if(has('FECHA GUIA','FECHA GUÍA'))oriflame+=5;
+  if(has('COD DISTR.','COD DISTR','COD DISTRIBUIDOR'))oriflame+=3;
+  if(has('NOMBRE DESTINATARIO'))oriflame+=4;
+  if(has('DIRECCION ENVIO','DIRECCIÓN ENVIO'))oriflame+=2;
+  if(has('NUMERO DE ORDEN','NÚMERO DE ORDEN'))oriflame+=2;
+  if(has('PROMESA DE ENTREGA'))oriflame+=2;
+
+  return{tc,urbano,oriflame};
+}
+async function sniffExcelBaseType(file){
+  if(!file||!window.XLSX)return'unknown';
+
+  const buf=await file.arrayBuffer();
+  const wb=XLSX.read(buf,{type:'array',cellDates:false});
+  const best={tc:0,urbano:0,oriflame:0};
+
+  for(const name of wb.SheetNames){
+    const aoa=XLSX.utils.sheet_to_json(wb.Sheets[name],{
+      header:1,
+      defval:'',
+      raw:true
+    });
+
+    for(let i=0;i<Math.min(80,aoa.length);i++){
+      const s=scoreRawHeader(aoa[i]);
+      best.tc=Math.max(best.tc,s.tc);
+      best.urbano=Math.max(best.urbano,s.urbano);
+      best.oriflame=Math.max(best.oriflame,s.oriflame);
+    }
+  }
+
+  const ranked=Object.entries(best).sort((a,b)=>b[1]-a[1]);
+  if(ranked[0][1]<5)return'unknown';
+  if(ranked[0][1]===ranked[1][1])return'unknown';
+  return ranked[0][0];
+}
+
 async function readFileRows(file,preferredSheet,type=''){
   if(!file)return[];
   if(window.XLSX){
@@ -945,7 +1305,118 @@ function resetOperationalFilters(){
   $('qUngestioned')?.classList.remove('active');
 }
 
-function filteredOrders(){const month=$('fMonth').value,dateFrom=$('fDateFrom').value,dateTo=$('fDateTo').value,channel=$('fChannel').value,del=$('fDelivered').value,status=$('fStatus').value,claim=$('fClaim').value,vis=$('fVisits').value;const qTokens=normKey($('fSearch').value).split(' ').filter(Boolean);let arr=state.orders.filter(o=>{if(month&&monthKey(o.guideDate)!==month)return false;const gd=isoDate(o.guideDate);if(dateFrom&&gd<dateFrom)return false;if(dateTo&&gd>dateTo)return false;if(channel&&o.channel!==channel)return false;if(del&&deliveredState(o)!==del)return false;if(status&&normalizeStatus(o.status)!==status)return false;if(claim&&o.claim!==claim)return false;const vv=Number(o.visits||0);if(vis==='0'&&vv!==0)return false;if(vis==='1'&&vv!==1)return false;if(vis==='2'&&vv!==2)return false;if(vis==='3'&&vv!==3)return false;if(vis==='gt3'&&vv<=3)return false;if(onlyUngestioned&&norm(o.management))return false;if(qTokens.length){const hay=normKey([o.guide,o.wyb,o.codDist,o.order,o.socio,o.memberName,o.recipient,o.phone,o.phone1,o.phone2,o.address,o.reference,o.barrio,o.city,o.province,o.channel,o.status,o.management,o.claim].join(' '));if(!qTokens.every(t=>hay.includes(t)))return false}return true});const key=sortState.key;arr.sort((a,b)=>{if(pendingFirst){const pa=deliveredState(a)==='NO ENTREGADO'?0:1,pb=deliveredState(b)==='NO ENTREGADO'?0:1;if(pa!==pb)return pa-pb}let va=key==='days'?(orderDays(a)??9999):(key==='deliveredState'?deliveredState(a):a[key]);let vb=key==='days'?(orderDays(b)??9999):(key==='deliveredState'?deliveredState(b):b[key]);if(key.toLowerCase().includes('date')){va=parseDate(va)?.getTime()||0;vb=parseDate(vb)?.getTime()||0}else if(key==='visits'||key==='days'){va=Number(va||0);vb=Number(vb||0)}else{va=norm(va).toUpperCase();vb=norm(vb).toUpperCase()}return (va<vb?-1:va>vb?1:0)*(sortState.dir==='asc'?1:-1)});return arr}
+
+function orderAgeDays(o){
+  const d=parseDate(o?.guideDate);
+  if(!d)return null;
+  const start=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+  const now=new Date();
+  const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const days=Math.floor((today.getTime()-start.getTime())/86400000);
+  return days<0?0:days;
+}
+function priority72(o){
+  if(!o||deliveredState(o)==='ENTREGADO')return{level:'none',label:'',days:0,score:0};
+
+  const days=orderAgeDays(o);
+  if(days===null)return{level:'none',label:'',days:0,score:0};
+
+  if(days>=4)return{level:'critical',label:'CRÍTICO',days,score:40000+(days*100)};
+  if(days===3)return{level:'overdue',label:'VENCIDO',days,score:30000+(days*100)};
+  if(days===2)return{level:'warning',label:'POR VENCER',days,score:20000+(days*100)};
+  return{level:'ontime',label:'EN PLAZO',days,score:10000+(days*100)};
+}
+function priorityBadge(o){
+  const p=priority72(o);
+  if(p.level==='none')return'-';
+  return `<span class="promise-badge ${p.level}">${p.label.charAt(0)+p.label.slice(1).toLowerCase()} · ${p.days} ${p.days===1?'día':'días'}</span>`;
+}
+function priorityCounts(arr){
+  const out={ontime:0,warning:0,overdue:0,critical:0,total:0};
+  (arr||[]).forEach(o=>{
+    const p=priority72(o);
+    if(p.level==='none')return;
+    out[p.level]=(out[p.level]||0)+1;
+    out.total++;
+  });
+  return out;
+}
+function filteredOrders(){
+  const month=$('fMonth').value,
+        dateFrom=$('fDateFrom').value,
+        dateTo=$('fDateTo').value,
+        channel=$('fChannel').value,
+        del=$('fDelivered').value,
+        status=$('fStatus').value,
+        claim=$('fClaim').value,
+        vis=$('fVisits').value;
+
+  const qTokens=normKey($('fSearch').value).split(' ').filter(Boolean);
+
+  let arr=state.orders.filter(o=>{
+    if(month&&monthKey(o.guideDate)!==month)return false;
+    const gd=isoDate(o.guideDate);
+    if(dateFrom&&gd<dateFrom)return false;
+    if(dateTo&&gd>dateTo)return false;
+    if(channel&&o.channel!==channel)return false;
+    if(del&&deliveredState(o)!==del)return false;
+    if(status&&normalizeStatus(o.status)!==status)return false;
+    if(claim&&o.claim!==claim)return false;
+
+    const vv=Number(o.visits||0);
+    if(vis==='0'&&vv!==0)return false;
+    if(vis==='1'&&vv!==1)return false;
+    if(vis==='2'&&vv!==2)return false;
+    if(vis==='3'&&vv!==3)return false;
+    if(vis==='gt3'&&vv<=3)return false;
+
+    if(promiseFilter){
+      const p=priority72(o);
+      if(p.level!==promiseFilter)return false;
+    }
+
+    if(onlyUngestioned&&norm(o.management))return false;
+
+    if(qTokens.length){
+      const hay=normKey([
+        o.guide,o.wyb,o.codDist,o.order,o.socio,o.memberName,o.recipient,
+        o.phone,o.phone1,o.phone2,o.address,o.reference,o.barrio,o.city,
+        o.province,o.channel,o.status,o.management,o.claim
+      ].join(' '));
+      if(!qTokens.every(t=>hay.includes(t)))return false;
+    }
+    return true;
+  });
+
+  if(promiseFilter){
+    arr.sort((a,b)=>{
+      const pa=priority72(a),pb=priority72(b);
+      return (pb.score-pa.score)||norm(a.guide).localeCompare(norm(b.guide));
+    });
+    return arr;
+  }
+
+  const key=sortState.key;
+  arr.sort((a,b)=>{
+    if(pendingFirst){
+      const pa=deliveredState(a)==='NO ENTREGADO'?0:1,
+            pb=deliveredState(b)==='NO ENTREGADO'?0:1;
+      if(pa!==pb)return pa-pb;
+    }
+    let va=key==='days'?(orderDays(a)??9999):(key==='deliveredState'?deliveredState(a):a[key]);
+    let vb=key==='days'?(orderDays(b)??9999):(key==='deliveredState'?deliveredState(b):b[key]);
+    if(key.toLowerCase().includes('date')){
+      va=parseDate(va)?.getTime()||0;
+      vb=parseDate(vb)?.getTime()||0;
+    }else if(key==='visits'||key==='days'){
+      va=Number(va||0);vb=Number(vb||0);
+    }else{
+      va=norm(va).toUpperCase();vb=norm(vb).toUpperCase();
+    }
+    return (va<vb?-1:va>vb?1:0)*(sortState.dir==='asc'?1:-1);
+  });
+  return arr;
+}
 function statusBadge(o){const d=deliveredState(o);return d==='ENTREGADO'?'<span class="badge b-delivered">✓ ENTREGADO</span>':'<span class="badge b-pending">● NO ENTREGADO</span>'}
 function channelBadge(c){return `<span class="badge ${c==='HD'?'b-red':c==='PUP'?'b-blue':'b-gray'}">${esc(c||'-')}</span>`}
 function statusClass(v){const s=normalizeStatus(v);if(s.includes('ENTREGADO'))return'st-delivered';if(s.includes('SALIO A RUTA')||s.includes('EN RUTA'))return'st-route';if(s.includes('ARRIBADO'))return'st-arrived';if(s.includes('VISITADO'))return'st-visited';if(s.includes('SOLICITUD DE SERVICIO'))return'st-service';if(s.includes('DESPACHADO'))return'st-dispatched';return'st-other'}
@@ -959,7 +1430,16 @@ function updateSortIndicators(){
   }
 }
 
-function renderOrders(){addMonthsToSelect();refreshFilterOptions();const arr=filteredOrders();$('ordersBody').innerHTML=arr.map(o=>{const d=orderDays(o);const phone=o.phone||o.phone1||'-';const ref=o.reference||'-';const estado=normalizeStatus(o.status)||deliveredState(o);const stc=statusClass(estado);const codDistNum=Number(String(o.codDist||'').replace(/\.0$/,'').trim());const isUrbanoAgency=Number.isFinite(codDistNum)&&codDistNum>=9000&&codDistNum<=9100;const socioButton=isUrbanoAgency?`<button class="socio-btn view-socio" data-guide="${esc(o.guide)}">Ver socio</button>`:'';const mgClass=norm(o.management)?' has-management':'';const mgTitle=norm(o.management)?`Gestión registrada: ${esc(o.management)}`:'Agregar gestión';return `<tr data-guide="${esc(o.guide)}"><td class="sticky-1"><span class="guide-code">${esc(o.guide)}</span></td><td class="sticky-2"><span class="urbano-guide-code">${esc(o.wyb||'-')}</span></td><td>${fmtDate(o.guideDate)||'-'}</td><td>${esc(o.codDist||'-')}</td><td><div class="recipient-cell"><span>${esc(o.recipient||'-')}</span>${socioButton}</div></td><td>${esc(o.barrio||'-')}</td><td>${esc(o.address||'-')}</td><td>${esc(ref)}</td><td>${esc(phone)}</td><td>${esc(o.order||'-')}</td><td>${esc(o.city||o.province||'-')}</td><td>${esc(o.weight||'-')}</td><td>${fmtDate(o.promiseDate)||'-'}</td><td>${esc(o.courier||'URBANO')}</td><td>${channelBadge(o.channel)}</td><td><span class="badge ${Number(o.visits)>=3?'b-red':Number(o.visits)>=2?'b-pending':'b-gray'}">${Number(o.visits||0)}</span></td><td><div class="status-with-edit"><span class="status-main ${stc}">${esc(estado)}</span><button class="status-edit-btn edit-status" data-guide="${esc(o.guide)}" title="Editar estado y fecha de entrega">✎</button></div></td><td>${fmtDate(o.deliveryDate)||'-'}</td><td><span class="days">${d===null?'-':d}</span></td><td><button class="action-mini manage${mgClass}" data-guide="${esc(o.guide)}" title="${mgTitle}" aria-label="Gestionar"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 18.5 3.5 21v-4.6A8 8 0 0 1 3 13.5v-3A6.5 6.5 0 0 1 9.5 4h5A6.5 6.5 0 0 1 21 10.5v3a6.5 6.5 0 0 1-6.5 6.5h-5A6.6 6.6 0 0 1 7 18.5Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10h8M8 14h5" stroke-width="1.8" stroke-linecap="round"/></svg></button></td><td><select class="claim-inline claim-select" data-guide="${esc(o.guide)}"><option value=""> </option>${state.claims.map(c=>`<option value="${esc(c)}" ${o.claim===c?'selected':''}>${esc(c)}</option>`).join('')}</select></td></tr>`}).join('');$('ordersEmpty').style.display=arr.length?'none':'block';$('visibleCount').textContent=`${arr.length} visibles · ${state.orders.length} totales`;$('sideCount').textContent=`${state.orders.length} pedidos cargados`;bindRowEvents();syncTableScrollbar();updateSortIndicators()}
+function renderOrders(){addMonthsToSelect();refreshFilterOptions();const arr=filteredOrders();$('ordersBody').innerHTML=arr.map(o=>{const d=orderDays(o);const phone=o.phone||o.phone1||'-';const ref=o.reference||'-';const estado=normalizeStatus(o.status)||deliveredState(o);const stc=statusClass(estado);const codDistNum=Number(String(o.codDist||'').replace(/\.0$/,'').trim());const isUrbanoAgency=Number.isFinite(codDistNum)&&codDistNum>=9000&&codDistNum<=9100;const socioButton=isUrbanoAgency?`<button class="socio-btn view-socio" data-guide="${esc(o.guide)}">Ver socio</button>`:'';const mgClass=norm(o.management)?' has-management':'';const mgTitle=norm(o.management)?`Gestión registrada: ${esc(o.management)}`:'Agregar gestión';const p72=priority72(o);const rowPriority=['warning','overdue','critical'].includes(p72.level)?` promise-row-${p72.level}`:'';return `<tr class="${rowPriority.trim()}" data-guide="${esc(o.guide)}"><td class="sticky-1"><span class="guide-code">${esc(o.guide)}</span></td><td class="sticky-2"><span class="urbano-guide-code">${esc(o.wyb||'-')}</span></td><td>${fmtDate(o.guideDate)||'-'}</td><td>${esc(o.codDist||'-')}</td><td><div class="recipient-cell"><span>${esc(o.recipient||'-')}</span>${socioButton}</div></td><td>${esc(o.barrio||'-')}</td><td>${esc(o.address||'-')}</td><td>${esc(ref)}</td><td>${esc(phone)}</td><td>${esc(o.order||'-')}</td><td>${esc(o.city||o.province||'-')}</td><td>${esc(o.weight||'-')}</td><td>${fmtDate(o.promiseDate)||'-'}</td><td>${esc(o.courier||'URBANO')}</td><td>${channelBadge(o.channel)}</td><td><span class="badge ${Number(o.visits)>=3?'b-red':Number(o.visits)>=2?'b-pending':'b-gray'}">${Number(o.visits||0)}</span></td><td>${priorityBadge(o)}</td><td><div class="status-with-edit"><span class="status-main ${stc}">${esc(estado)}</span><button class="status-edit-btn edit-status" data-guide="${esc(o.guide)}" title="Editar estado y fecha de entrega">✎</button></div></td><td>${fmtDate(o.deliveryDate)||'-'}</td><td><span class="days">${d===null?'-':d}</span></td><td><button class="action-mini manage${mgClass}" data-guide="${esc(o.guide)}" title="${mgTitle}" aria-label="Gestionar"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 18.5 3.5 21v-4.6A8 8 0 0 1 3 13.5v-3A6.5 6.5 0 0 1 9.5 4h5A6.5 6.5 0 0 1 21 10.5v3a6.5 6.5 0 0 1-6.5 6.5h-5A6.6 6.6 0 0 1 7 18.5Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10h8M8 14h5" stroke-width="1.8" stroke-linecap="round"/></svg></button></td><td><select class="claim-inline claim-select" data-guide="${esc(o.guide)}"><option value=""> </option>${state.claims.map(c=>`<option value="${esc(c)}" ${o.claim===c?'selected':''}>${esc(c)}</option>`).join('')}</select></td></tr>`}).join('');$('ordersEmpty').style.display=arr.length?'none':'block';$('visibleCount').textContent=`${arr.length} visibles · ${state.orders.length} totales`;$('sideCount').textContent=`${state.orders.length} pedidos cargados`;bindRowEvents();syncTableScrollbar();updateSortIndicators();
+  const scopeMonth=$('fMonth').value;
+  const scope=state.orders.filter(o=>(!scopeMonth||monthKey(o.guideDate)===scopeMonth)&&deliveredState(o)!=='ENTREGADO');
+  const pc=priorityCounts(scope);
+  $('promiseOnTimeCount').textContent=pc.ontime;
+  $('promiseWarningCount').textContent=pc.warning;
+  $('promiseOverdueCount').textContent=pc.overdue;
+  $('promiseCriticalCount').textContent=pc.critical;
+  $$('#promiseStrip .promise-pill').forEach(btn=>btn.classList.toggle('active',(btn.dataset.promise||'')===promiseFilter));
+}
 
 function bindRowEvents(){
   $$('.manage').forEach(el=>el.onclick=e=>{
@@ -1038,6 +1518,8 @@ async function processOriflame(){
   const btn=$('processOriflame');
   const rows=sourceRows('oriflame');
   if(!rows.length)return toast('No hay Base Oriflame para procesar.','warn');
+  const slotCheck=validateBaseSlot('oriflame',rows);
+  if(!slotCheck.ok)return toast(slotCheck.message,'bad');
 
   const audit=auditBaseRows('oriflame',rows);
   if(!audit.valid)return toast(`No puedo procesar: no detecté Guía + Fecha guía. ${audit.summary}`,'bad');
@@ -1178,6 +1660,8 @@ async function processUrbano(){
   const btn=$('processUrbano');
   const rows=sourceRows('urbano');
   if(!rows.length)return toast('No hay URBANO DATA para procesar.','warn');
+  const slotCheck=validateBaseSlot('urbano',rows);
+  if(!slotCheck.ok)return toast(slotCheck.message,'bad');
 
   const audit=auditBaseRows('urbano',rows);
   const oldLabel=btn.textContent;
@@ -1248,6 +1732,8 @@ async function processTC(){
   const btn=$('processTC');
   const rows=sourceRows('tc');
   if(!rows.length)return toast('No hay Total Control / TCII / TCIII para procesar.','warn');
+  const slotCheck=validateBaseSlot('tc',rows);
+  if(!slotCheck.ok)return toast(slotCheck.message,'bad');
 
   const audit=auditBaseRows('tc',rows);
   const oldLabel=btn.textContent;
@@ -1430,11 +1916,63 @@ $('mapProvinceCount').textContent=stats.length;
 $('mapTopProvince').textContent=topProv[0]?provinceDisplay(topProv[0]).toUpperCase():'-';
 $('mapTopShare').textContent=monthArr.length?formatProvincePct((topProv[1]/monthArr.length)*100):'0%';
 $('provinceAll').style.display=dashboardProvinceView==='all'?'none':'inline-block';
-$('provinceTop10').style.display=dashboardProvinceView==='top10'?'none':'inline-block';const note=$('provinceFilterNote');if(dashboardProvinceFilter){note.style.display='inline-flex';note.textContent=`Provincia: ${provinceDisplay(dashboardProvinceFilter)}`;$('provinceClear').style.display='inline-flex'}else{note.style.display='none';$('provinceClear').style.display='none'}$('provinceTop10').classList.toggle('active',dashboardProvinceView==='top10');$('provinceAll').classList.toggle('active',dashboardProvinceView==='all');const time={'<24h':0,'24h':0,'48h':0,'72h':0,'>72h':0};delivered.forEach(o=>{const d=orderDays(o);time[d===0?'<24h':d===1?'24h':d===2?'48h':d===3?'72h':'>72h']++});renderBars('chartTime',Object.entries(time),10,Math.max(del,1));renderBars('chartClaims',groupCount(arr.filter(o=>o.claim),o=>o.claim),8,total);const managed=arr.filter(o=>norm(o.management)).length;$('chartEffect').innerHTML=`<div><div class="big">${eff.toFixed(1)}%</div><div class="lbl">EFECTIVIDAD POR TIEMPO</div><div class="meta">${managed} pedidos con gestión registrada${dashboardProvinceFilter?`<br><span style="font-size:11px;color:#747B85">${esc(provinceDisplay(dashboardProvinceFilter))}</span>`:''}</div></div>`;$('closeMonth').textContent=state.closedMonths.includes(m)?'✓ Mes cerrado':'📌 Cerrar mes';$('closeMonth').disabled=!m}
+$('provinceTop10').style.display=dashboardProvinceView==='top10'?'none':'inline-block';const note=$('provinceFilterNote');if(dashboardProvinceFilter){note.style.display='inline-flex';note.textContent=`Provincia: ${provinceDisplay(dashboardProvinceFilter)}`;$('provinceClear').style.display='inline-flex'}else{note.style.display='none';$('provinceClear').style.display='none'}$('provinceTop10').classList.toggle('active',dashboardProvinceView==='top10');$('provinceAll').classList.toggle('active',dashboardProvinceView==='all');const time={'<24h':0,'24h':0,'48h':0,'72h':0,'>72h':0};delivered.forEach(o=>{const d=orderDays(o);time[d===0?'<24h':d===1?'24h':d===2?'48h':d===3?'72h':'>72h']++});renderBars('chartTime',Object.entries(time),10,Math.max(del,1));renderBars('chartClaims',groupCount(arr.filter(o=>o.claim),o=>o.claim),8,total);const pri=priorityCounts(arr);
+$('pRisk').textContent=pri.warning;
+$('pOverdue').textContent=pri.overdue;
+$('pCritical').textContent=pri.critical;
+$('priority72Alert').style.opacity=pri.total?'1':'.72';
+const managed=arr.filter(o=>norm(o.management)).length;$('chartEffect').innerHTML=`<div><div class="big">${eff.toFixed(1)}%</div><div class="lbl">EFECTIVIDAD POR TIEMPO</div><div class="meta">${managed} pedidos con gestión registrada${dashboardProvinceFilter?`<br><span style="font-size:11px;color:#747B85">${esc(provinceDisplay(dashboardProvinceFilter))}</span>`:''}</div></div>`;$('closeMonth').textContent=state.closedMonths.includes(m)?'✓ Mes cerrado':'📌 Cerrar mes';$('closeMonth').disabled=!m}
 function groupCount(arr,fn){const m={};arr.forEach(x=>{const k=fn(x)||'SIN DATO';m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
 function renderBars(id,data,limit=10,totalBase=null){data=data.slice?data.slice(0,limit):data;const base=totalBase||data.reduce((a,x)=>a+Number(x[1]||0),0)||1;const max=Math.max(1,...data.map(x=>x[1]));$(id).innerHTML=data.length?data.map(([k,v])=>{const pct=base?((v/base)*100):0;return `<div class="bar-row"><div class="bar-label" title="${esc(k)}">${esc(k)}</div><div class="bar-value">${v}</div><div class="bar-track"><div class="bar-fill" style="width:${Math.max(2,v/max*100)}%"></div><span class="pct">${pct.toFixed(pct<1&&pct>0?1:0)}%</span></div></div>`}).join(''):'<div class="empty" style="padding:34px 0">Sin información</div>'}
 function renderEffect(arr){const g={};arr.forEach(o=>{const k=isoDate(o.guideDate);if(!k)return;g[k]=g[k]||{t:0,d:0};g[k].t++;if(deliveredState(o)==='ENTREGADO')g[k].d++});const rows=Object.entries(g).sort((a,b)=>a[0].localeCompare(b[0])).slice(-14);$('chartEffect').innerHTML=rows.length?rows.map(([d,x])=>{const pct=x.t?x.d/x.t*100:0;return `<div class="timeline-row"><span>${fmtDate(d).slice(0,5)}</span><div class="timeline-track"><div class="timeline-delivered" style="width:${pct}%"></div></div><b>${pct.toFixed(0)}%</b></div>`}).join(''):'<div class="empty" style="padding:34px 0">Sin información</div>'}
-function renderSettings(){$('claimList').innerHTML=state.claims.map(c=>`<div class="list-row"><span>${esc(c)}</span><button class="btn small remove-claim" data-v="${esc(c)}">Eliminar</button></div>`).join('');$('holidayList').innerHTML=state.holidays.length?state.holidays.slice().sort().map(h=>`<div class="list-row"><span>${fmtDate(h)}</span><button class="btn small remove-hol" data-v="${h}">Eliminar</button></div>`).join(''):'<div class="list-row"><span style="color:#888">Sin feriados configurados.</span></div>';$('pupDays').value=state.pupDays;$$('.remove-claim').forEach(b=>b.onclick=()=>{state.claims=state.claims.filter(x=>x!==b.dataset.v);saveState();refreshAll();window.UrbanoFirebase?.saveConfig().catch(()=>{})});$$('.remove-hol').forEach(b=>b.onclick=()=>{state.holidays=state.holidays.filter(x=>x!==b.dataset.v);saveState();refreshAll();window.UrbanoFirebase?.saveConfig().catch(()=>{})})}
+function allKnownMonths(){
+  const local=[...new Set(state.orders.map(o=>monthKey(o.guideDate)).filter(Boolean))];
+  const cloud=(window.UrbanoFirebase?.availableMonths||[]);
+  return [...new Set([...cloud,...local])].sort().reverse();
+}
+function fillDeleteMonthSelect(){
+  const sel=$('deleteMonthSelect');
+  if(!sel)return;
+  const current=sel.value;
+  const months=allKnownMonths();
+  sel.innerHTML=months.length?months.map(m=>`<option value="${m}">${monthLabel(m)}</option>`).join(''):'<option value="">Sin meses disponibles</option>';
+  if(months.includes(current))sel.value=current;
+  $('deleteMonthBtn').disabled=!months.length;
+}
+function deleteMonthLocal(month){
+  month=String(month||'').trim();
+  if(!month)return 0;
+  const before=state.orders.length;
+  state.orders=state.orders.filter(o=>monthKey(o.guideDate)!==month);
+  state.closedMonths=state.closedMonths.filter(m=>m!==month);
+  selected.clear();
+  saveState();
+  refreshAll();
+  return before-state.orders.length;
+}
+async function deleteSelectedMonth(){
+  const month=$('deleteMonthSelect').value;
+  if(!month)return toast('No hay un mes seleccionado.','warn');
+  const localCount=state.orders.filter(o=>monthKey(o.guideDate)===month).length;
+  const answer=prompt(`ELIMINAR ${monthLabel(month)}\\n\\nPedidos locales detectados: ${localCount}\\n\\nEsto borrará el mes de esta PC y de Firebase para todas las PCs.\\n\\nEscribe BORRAR para confirmar:`,'');
+  if(String(answer||'').trim().toUpperCase()!=='BORRAR')return toast('Eliminación cancelada.','warn');
+
+  snapshotBeforeLoad();
+  const removed=deleteMonthLocal(month);
+  $('deleteMonthInfo').textContent=`Eliminando ${monthLabel(month)} de Firebase…`;
+  try{
+    if(!window.UrbanoFirebase)throw new Error('Firebase no está inicializado.');
+    await window.UrbanoFirebase.deleteMonth(month);
+    $('deleteMonthInfo').textContent=`${monthLabel(month)} eliminado. ${removed} pedidos retirados de esta PC y mes borrado de Firebase.`;
+    toast(`${monthLabel(month)} eliminado completamente.`);
+  }catch(error){
+    console.error(error);
+    $('deleteMonthInfo').textContent=`Se borró localmente, pero Firebase no confirmó la eliminación: ${String(error?.code||error?.message||'error')}`;
+    toast('No pude confirmar el borrado en Firebase.','bad');
+  }
+}
+
+function renderSettings(){$('claimList').innerHTML=state.claims.map(c=>`<div class="list-row"><span>${esc(c)}</span><button class="btn small remove-claim" data-v="${esc(c)}">Eliminar</button></div>`).join('');$('holidayList').innerHTML=state.holidays.length?state.holidays.slice().sort().map(h=>`<div class="list-row"><span>${fmtDate(h)}</span><button class="btn small remove-hol" data-v="${h}">Eliminar</button></div>`).join(''):'<div class="list-row"><span style="color:#888">Sin feriados configurados.</span></div>';$('pupDays').value=state.pupDays;$$('.remove-claim').forEach(b=>b.onclick=()=>{state.claims=state.claims.filter(x=>x!==b.dataset.v);saveState();refreshAll();window.UrbanoFirebase?.saveConfig().catch(()=>{})});$$('.remove-hol').forEach(b=>b.onclick=()=>{state.holidays=state.holidays.filter(x=>x!==b.dataset.v);saveState();refreshAll();window.UrbanoFirebase?.saveConfig().catch(()=>{})});fillDeleteMonthSelect()}
 function refreshBulkSelects(){}
 function renderBulk(){}
 function syncTableScrollbar(){
@@ -1493,24 +2031,56 @@ function switchPage(page){$$('.page').forEach(x=>x.classList.remove('active'));$
 async function stageFile(type,file,preferred,labelEl){
   if(!file)return;
   try{
+    // Primera barrera: detectar el archivo por sus encabezados ORIGINALES,
+    // antes de que el lector adapte columnas.
+    const rawType=await sniffExcelBaseType(file);
+    if(rawType!=='unknown'&&rawType!==type){
+      staged[type]=null;
+      const inputId={oriflame:'fileOriflame',urbano:'fileUrbano',tc:'fileTC'}[type];
+      if($(inputId))$(inputId).value='';
+
+      const msg=`ARCHIVO BLOQUEADO: detecté ${baseTypeLabel(rawType)}. Debes cargarlo en la pestaña ${baseTypeLabel(rawType)}.`;
+      $(labelEl).innerHTML=`<strong style="color:#B42318">Archivo rechazado</strong><br><span>${esc(msg)}</span>`;
+      toast(msg,'bad');
+      return;
+    }
+
     const rows=await readFileRows(file,preferred,type);
+
+    // Segunda barrera: validar contenido ya interpretado.
+    const check=validateBaseSlot(type,rows);
+    if(!check.ok){
+      staged[type]=null;
+      const inputId={oriflame:'fileOriflame',urbano:'fileUrbano',tc:'fileTC'}[type];
+      if($(inputId))$(inputId).value='';
+      $(labelEl).innerHTML=`<strong style="color:#B42318">Archivo rechazado</strong><br><span>${esc(check.message)}</span>`;
+      toast(check.message,'bad');
+      return;
+    }
+
     staged[type]=rows;
 
-    // Si se eligió Excel, no dejar que un pegado viejo lo reemplace.
     const ta={oriflame:'pasteOriflame',urbano:'pasteUrbano',tc:'pasteTC'}[type];
     if($(ta))$(ta).value='';
 
     const audit=auditBaseRows(type,rows);
     $(labelEl).innerHTML=`<strong>Archivo listo:</strong> ${esc(file.name)}<br><span>${esc(auditText(type,rows))}${rows.__inferred?' · estructura detectada':''}</span>`;
-    if(!audit.total){toast(`${file.name}: no encontré filas válidas.`,'bad');return}
-    if(type==='oriflame'&&audit.valid===0){toast(`${file.name}: no detecté Guía + Fecha guía.`,'bad');return}
+
+    if(!audit.total){
+      toast(`${file.name}: no encontré filas válidas.`,'bad');
+      staged[type]=null;
+      return;
+    }
+
     toast(`${file.name}: ${audit.total} filas listas para procesar.`);
   }catch(e){
-    console.error(e);staged[type]=null;$(labelEl).textContent='No pude leer el archivo.';
+    console.error(e);
+    staged[type]=null;
+    $(labelEl).textContent='No pude leer el archivo.';
     toast(`No pude leer ${file.name}. Revisa el formato/encabezados.`,'bad');
   }
 }
-function exportOrders(){const arr=filteredOrders().map(o=>({'NO GUIA':o.guide,'GUIA URBANO':o.wyb,'FECHA GUIA':fmtDate(o.guideDate),'NUMERO DE ORDEN':o.order,'COD DISTR.':o.codDist,'CANAL':o.channel,'PROVINCIA':o.province,'DESTINATARIO':o.recipient,'ESTADO':normalizeStatus(o.status)||deliveredState(o),'VISITAS':o.visits,'FECHA ENTREGA':fmtDate(o.deliveryDate),'DIAS':orderDays(o)??'','CLASIFICACION/CLAIMS':o.claim,'GESTION':o.management,'CODIGO SOCIO':o.socio,'NOMBRE SOCIO':o.memberName,'REFERENCIA':o.reference,'CELULAR':o.phone}));if(!arr.length)return toast('No hay pedidos para exportar.','warn');if(window.XLSX){const ws=XLSX.utils.json_to_sheet(arr),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'URBANO');XLSX.writeFile(wb,`URBANO_GESTION_${isoDate(new Date())}.xlsx`)}else{const keys=Object.keys(arr[0]||{});const csv=[keys.join(';'),...arr.map(r=>keys.map(k=>`"${String(r[k]??'').replace(/"/g,'""')}"`).join(';'))].join('\n');downloadBlob(new Blob([csv],{type:'text/csv;charset=utf-8'}),`URBANO_GESTION_${isoDate(new Date())}.csv`)}}
+function exportOrders(){const arr=filteredOrders().map(o=>({'NO GUIA':o.guide,'GUIA URBANO':o.wyb,'FECHA GUIA':fmtDate(o.guideDate),'NUMERO DE ORDEN':o.order,'COD DISTR.':o.codDist,'CANAL':o.channel,'PROVINCIA':o.province,'DESTINATARIO':o.recipient,'ESTADO':normalizeStatus(o.status)||deliveredState(o),'VISITAS':o.visits,'PROMESA 3 DIAS':priority72(o).label?`${priority72(o).label} · ${priority72(o).days} días`:'','FECHA ENTREGA':fmtDate(o.deliveryDate),'DIAS':orderDays(o)??'','CLASIFICACION/CLAIMS':o.claim,'GESTION':o.management,'CODIGO SOCIO':o.socio,'NOMBRE SOCIO':o.memberName,'REFERENCIA':o.reference,'CELULAR':o.phone}));if(!arr.length)return toast('No hay pedidos para exportar.','warn');if(window.XLSX){const ws=XLSX.utils.json_to_sheet(arr),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'URBANO');XLSX.writeFile(wb,`URBANO_GESTION_${isoDate(new Date())}.xlsx`)}else{const keys=Object.keys(arr[0]||{});const csv=[keys.join(';'),...arr.map(r=>keys.map(k=>`"${String(r[k]??'').replace(/"/g,'""')}"`).join(';'))].join('\n');downloadBlob(new Blob([csv],{type:'text/csv;charset=utf-8'}),`URBANO_GESTION_${isoDate(new Date())}.csv`)}}
 function downloadBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function backup(){downloadBlob(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),`respaldo_urbano_${isoDate(new Date())}.json`)}
 function importBackup(file){const fr=new FileReader();fr.onload=()=>{try{const x=JSON.parse(fr.result);if(!x||!Array.isArray(x.orders))throw Error();state={...structuredClone(initialState),...x};saveState();selected.clear();toast('Respaldo importado correctamente.');refreshAll()}catch(e){toast('El archivo no parece ser un respaldo válido.','bad')}};fr.readAsText(file)}
@@ -1523,9 +2093,21 @@ $$('.nav-btn').forEach(b=>b.onclick=()=>switchPage(b.dataset.page));$$('[data-go
 $$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.remove('active'));$$('.base-panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('tab-'+b.dataset.tab).classList.add('active')});
 // Filters
 ['fDateFrom','fDateTo','fChannel','fDelivered','fStatus','fClaim','fVisits'].forEach(id=>$(id).onchange=renderOrders);
-$('fMonth').onchange=()=>{const m=$('fMonth').value;if(window.UrbanoFirebase){window.UrbanoFirebase.ensureSelection(m).then(()=>renderOrders()).catch(()=>renderOrders())}else renderOrders()};$('fSearch').oninput=renderOrders;$('clearFilters').onclick=()=>{['fMonth','fDateFrom','fDateTo','fChannel','fDelivered','fStatus','fClaim','fVisits','fSearch'].forEach(id=>$(id).value='');pendingFirst=false;onlyUngestioned=false;renderOrders()};$('exportOrders').onclick=exportOrders;$$('th.sortable').forEach(th=>th.onclick=()=>{const key=th.dataset.sort;if(sortState.key===key)sortState.dir=sortState.dir==='asc'?'desc':'asc';else sortState={key,dir:'asc'};renderOrders()});const FILTER_COLLAPSE_KEY='urbano_filters_collapsed';const setFilterPanel=collapsed=>{$('filterPanel').classList.toggle('collapsed',collapsed);$('toggleFilters').textContent=collapsed?'▸ Filtros':'▾ Filtros';localStorage.setItem(FILTER_COLLAPSE_KEY,collapsed?'1':'0');setTimeout(syncTableScrollbar,240)};$('toggleFilters').onclick=()=>setFilterPanel(!$('filterPanel').classList.contains('collapsed'));setFilterPanel(localStorage.getItem(FILTER_COLLAPSE_KEY)==='1');
+$('fMonth').onchange=()=>{const m=$('fMonth').value;if(window.UrbanoFirebase){window.UrbanoFirebase.ensureSelection(m).then(()=>renderOrders()).catch(()=>renderOrders())}else renderOrders()};$('fSearch').oninput=renderOrders;$('clearFilters').onclick=()=>{['fMonth','fDateFrom','fDateTo','fChannel','fDelivered','fStatus','fClaim','fVisits','fSearch'].forEach(id=>$(id).value='');promiseFilter='';pendingFirst=false;onlyUngestioned=false;renderOrders()};$('exportOrders').onclick=exportOrders;
+$$('#promiseStrip .promise-pill').forEach(btn=>btn.onclick=()=>{
+  promiseFilter=btn.dataset.promise||'';
+  if(promiseFilter)$('fDelivered').value='NO ENTREGADO';
+  renderOrders();
+});
+$('openPriority72').onclick=()=>{
+  switchPage('pedidos');
+  promiseFilter='critical';
+  $('fDelivered').value='NO ENTREGADO';
+  renderOrders();
+};
+$$('th.sortable').forEach(th=>th.onclick=()=>{const key=th.dataset.sort;if(sortState.key===key)sortState.dir=sortState.dir==='asc'?'desc':'asc';else sortState={key,dir:'asc'};renderOrders()});const FILTER_COLLAPSE_KEY='urbano_filters_collapsed';const setFilterPanel=collapsed=>{$('filterPanel').classList.toggle('collapsed',collapsed);$('toggleFilters').textContent=collapsed?'▸ Filtros':'▾ Filtros';localStorage.setItem(FILTER_COLLAPSE_KEY,collapsed?'1':'0');setTimeout(syncTableScrollbar,240)};$('toggleFilters').onclick=()=>setFilterPanel(!$('filterPanel').classList.contains('collapsed'));setFilterPanel(localStorage.getItem(FILTER_COLLAPSE_KEY)==='1');
 // Files & process
-$('fileOriflame').onchange=e=>stageFile('oriflame',e.target.files[0],'URBANO','lastOriflame');$('fileUrbano').onchange=e=>stageFile('urbano',e.target.files[0],'URBANO DATA','lastUrbano');$('fileTC').onchange=e=>stageFile('tc',e.target.files[0],['TCII','TC II','TCIII','TC III','TC','TOTAL CONTROL'],'lastTC');$('processOriflame').onclick=processOriflame;$('processUrbano').onclick=processUrbano;$('processTC').onclick=processTC;$('undoLastLoad').onclick=undoLastLoad;
+$('fileOriflame').onchange=e=>stageFile('oriflame',e.target.files[0],'URBANO','lastOriflame');$('fileUrbano').onchange=e=>stageFile('urbano',e.target.files[0],'URBANO DATA','lastUrbano');$('fileTC').onchange=e=>stageFile('tc',e.target.files[0],['TCII','TC II','TCIII','TC III','TC','TOTAL CONTROL'],'lastTC');$('processOriflame').onclick=processOriflame;$('processUrbano').onclick=processUrbano;$('processTC').onclick=processTC;$('undoLastLoad').onclick=undoLastLoad;$('repairTcPollution').onclick=repairTcPollution;
 [['oriflame','pasteOriflame','fileOriflame'],['urbano','pasteUrbano','fileUrbano'],['tc','pasteTC','fileTC']].forEach(([type,ta,fi])=>{$(ta).oninput=()=>{staged[type]=null;$(fi).value=''}});
 // Modal
 $('viewOriflameIssues').onclick=openOriflameIssues;
@@ -1539,7 +2121,7 @@ $('statusEditSave').onclick=saveStatusEdit;
 $('statusEditModal').onclick=e=>{if(e.target===$('statusEditModal'))closeStatusEdit()};
 $('modalClose').onclick=closeModal;$('modalCancel').onclick=closeModal;$('modalSave').onclick=saveModal;$('orderModal').onclick=e=>{if(e.target===$('orderModal'))closeModal()};$('socioModalClose').onclick=closeSocioModal;$('socioModalOk').onclick=closeSocioModal;$('copySocioData').onclick=copySocioData;$('socioModal').onclick=e=>{if(e.target===$('socioModal'))closeSocioModal()};$('openDailyOrdersChart').onclick=openDailyOrdersChart;$('dailyChartClose').onclick=closeDailyOrdersChart;$('dailyChartModal').onclick=e=>{if(e.target===$('dailyChartModal'))closeDailyOrdersChart()};
 // Settings
-$('addClaim').onclick=()=>{const v=norm($('newClaim').value).toUpperCase();if(!v)return;if(!state.claims.includes(v))state.claims.push(v);$('newClaim').value='';saveState();refreshAll();toast('Claim agregado.');window.UrbanoFirebase?.saveConfig().catch(()=>{})};$('addHoliday').onclick=()=>{const v=$('holidayDate').value;if(v&&!state.holidays.includes(v))state.holidays.push(v);$('holidayDate').value='';saveState();refreshAll();window.UrbanoFirebase?.saveConfig().catch(()=>{})};$('savePupDays').onclick=()=>{state.pupDays=Math.max(0,Number($('pupDays').value||0));saveState();toast('Regla PUP guardada.');window.UrbanoFirebase?.saveConfig().catch(()=>{})};$('exportBackup').onclick=backup;$('importBackup').onchange=e=>e.target.files[0]&&importBackup(e.target.files[0]);$('deleteOpen').onclick=()=>{if(confirm('¿Borrar todos los pedidos NO ENTREGADOS? Esta acción no se puede deshacer.')){state.orders=state.orders.filter(o=>deliveredState(o)==='ENTREGADO');selected.clear();saveState();refreshAll();toast('Pedidos abiertos eliminados.','warn')}};$('deleteAll').onclick=()=>{if(confirm('¿Borrar TODA la base local de Urbano?')){state=structuredClone(initialState);selected.clear();saveState();refreshAll();toast('Base local eliminada.','warn')}};
+$('addClaim').onclick=()=>{const v=norm($('newClaim').value).toUpperCase();if(!v)return;if(!state.claims.includes(v))state.claims.push(v);$('newClaim').value='';saveState();refreshAll();toast('Claim agregado.');window.UrbanoFirebase?.saveConfig().catch(()=>{})};$('addHoliday').onclick=()=>{const v=$('holidayDate').value;if(v&&!state.holidays.includes(v))state.holidays.push(v);$('holidayDate').value='';saveState();refreshAll();window.UrbanoFirebase?.saveConfig().catch(()=>{})};$('savePupDays').onclick=()=>{state.pupDays=Math.max(0,Number($('pupDays').value||0));saveState();toast('Regla PUP guardada.');window.UrbanoFirebase?.saveConfig().catch(()=>{})};$('exportBackup').onclick=backup;$('importBackup').onchange=e=>e.target.files[0]&&importBackup(e.target.files[0]);$('deleteMonthBtn').onclick=deleteSelectedMonth;$('deleteOpen').onclick=()=>{if(confirm('¿Borrar todos los pedidos NO ENTREGADOS? Esta acción no se puede deshacer.')){state.orders=state.orders.filter(o=>deliveredState(o)==='ENTREGADO');selected.clear();saveState();refreshAll();toast('Pedidos abiertos eliminados.','warn')}};$('deleteAll').onclick=()=>{if(confirm('¿Borrar TODA la base local de Urbano?')){state=structuredClone(initialState);selected.clear();saveState();refreshAll();toast('Base local eliminada.','warn')}};
 // Dashboard
 $('dashMonth').onchange=()=>{const m=$('dashMonth').value;if(window.UrbanoFirebase){window.UrbanoFirebase.ensureSelection(m).then(()=>renderDashboard()).catch(()=>renderDashboard())}else renderDashboard()};$('closeMonth').onclick=()=>{const m=$('dashMonth').value;if(!m)return;if(state.closedMonths.includes(m)){if(confirm(`¿Reabrir ${monthLabel(m)}?`))state.closedMonths=state.closedMonths.filter(x=>x!==m)}else{if(confirm(`¿Cerrar ${monthLabel(m)}? Los pedidos no se borrarán.`))state.closedMonths.push(m)}saveState();renderDashboard();window.UrbanoFirebase?.saveConfig().catch(()=>{})};$('provinceTop10').onclick=()=>{dashboardProvinceView='top10';renderDashboard()};$('provinceAll').onclick=()=>{dashboardProvinceView='all';renderDashboard()};$('provinceClear').onclick=()=>{dashboardProvinceFilter='';renderDashboard()};$('provinceFilterNote').onclick=()=>{dashboardProvinceFilter='';renderDashboard()};
 // Clock
@@ -1847,6 +2429,46 @@ async function syncMonths(months){
     await syncMonth(m);
   }
 }
+async function deleteMonth(month){
+  month=normalizeMonth(month);
+  if(!month)return;
+  await ensureAuthReady();
+  setSync('syncing',`Firebase: eliminando ${month}`);
+
+  const bucketSnap=await getDocs(collection(db,'urbano_months',month,'buckets'));
+  const batch=writeBatch(db);
+  bucketSnap.docs.forEach(d=>batch.delete(d.ref));
+  batch.delete(doc(db,'urbano_months',month));
+  await batch.commit();
+
+  availableMonths=availableMonths.filter(m=>m!==month);
+  loadedMonths.delete(month);
+
+  if(watchedMonth===month){
+    if(monthUnsubscribe){try{monthUnsubscribe()}catch(_){}}
+    monthUnsubscribe=null;
+    watchedMonth='';
+    lastRemoteRevision='';
+  }
+
+  const cfg=appConfig();
+  await setDoc(doc(db,'urbano_meta','config'),{
+    claims:cleanForFirestore(cfg.claims||[]),
+    holidays:cleanForFirestore(cfg.holidays||[]),
+    pupDays:Number(cfg.pupDays||0),
+    closedMonths:cleanForFirestore((cfg.closedMonths||[]).filter(m=>m!==month)),
+    lastLoads:cleanForFirestore(cfg.lastLoads||{}),
+    months:cleanForFirestore(availableMonths),
+    updatedAt:serverTimestamp(),
+    updatedBy:currentUser.email||currentUser.uid
+  },{merge:true});
+
+  window.UrbanoFirebase.availableMonths=availableMonths;
+  window.UrbanoApp?.refreshAll?.();
+  if(availableMonths[0])watchMonth(availableMonths[0]);
+  setSync('ok','Firebase sincronizado');
+}
+
 async function saveOrder(order){
   if(!order)return;
   await ensureAuthReady();
@@ -1902,6 +2524,7 @@ window.UrbanoFirebase={
   loadMonth,
   syncMonth,
   syncMonths,
+  deleteMonth,
   saveOrder,
   saveConfig,
   ensureAuthReady,
