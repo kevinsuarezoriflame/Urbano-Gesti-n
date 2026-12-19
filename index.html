@@ -701,7 +701,12 @@ button:disabled{opacity:.6;cursor:not-allowed}
         <div class="section-head"><div><h2>Pegar bases</h2></div><div class="actions"><button class="btn" id="undoLastLoad">↶ Deshacer última carga</button><button class="btn ghost-red" id="repairTcPollution">🛡 Detectar y reparar TCIII</button></div></div>
         <div class="card"><div class="tabs"><button class="tab active" data-tab="oriflame">1. Base Oriflame</button><button class="tab" data-tab="urbano">2. Base Urbano</button><button class="tab" data-tab="tc">3. Total Control / TCIII</button></div>
           <div class="base-panel active" id="tab-oriflame"><div class="base-grid"><div><textarea class="paste-box" id="pasteOriflame" placeholder="Pega aquí encabezados + filas desde Excel..."></textarea></div><div class="upload-zone"><h4>Archivo Excel</h4><input class="file-input" type="file" id="fileOriflame" accept=".xlsx,.xls,.xlsm,.csv,.txt"><div class="last-load" id="lastOriflame">Sin cargas registradas.</div><div style="margin-top:12px"><button class="btn primary" id="processOriflame">Procesar Base Oriflame</button><button class="btn import-issues-btn" id="viewOriflameIssues" disabled>Ver incidencias (0)</button></div></div></div></div>
-          <div class="base-panel" id="tab-urbano"><div class="base-grid"><div><textarea class="paste-box" id="pasteUrbano" placeholder="Pega aquí URBANO DATA..."></textarea></div><div class="upload-zone"><h4>Archivo Urbano</h4><input class="file-input" type="file" id="fileUrbano" accept=".xlsx,.xls,.xlsm,.csv,.txt"><div class="last-load" id="lastUrbano">Sin cargas registradas.</div><div style="margin-top:12px"><button class="btn primary" id="processUrbano">Actualizar status Urbano</button></div></div></div></div>
+          <div class="base-panel" id="tab-urbano"><div class="base-grid"><div><textarea class="paste-box" id="pasteUrbano" placeholder="Pega aquí URBANO DATA..."></textarea></div><div class="upload-zone"><h4>Archivo Urbano</h4><input class="file-input" type="file" id="fileUrbano" accept=".xlsx,.xls,.xlsm,.csv,.txt"><div class="last-load" id="lastUrbano">Sin cargas registradas.</div><div style="margin-top:12px"><button class="btn primary" id="processUrbano">Actualizar status Urbano</button></div></div></div><div style="margin:12px 0;padding:10px 13px;background:#edf7f2;border:1px solid #cde5d8;border-radius:9px;font-size:13px;color:#172e2b">
+<strong style="color:#17675b">Publicación automática · Distribución</strong>
+<div id="dpStatus" role="status" aria-live="polite" style="margin:5px 0">Se activa al confirmar la última base (Urbano).</div>
+<div id="dpUid" hidden style="font-size:12px;overflow-wrap:anywhere;user-select:all"></div>
+<button type="button" class="btn" id="dpRetry" hidden style="display:none">Reintentar publicación confirmada / vincular equipo</button>
+</div></div>
           <div class="base-panel" id="tab-tc"><div class="base-grid"><div><textarea class="paste-box" id="pasteTC" placeholder="Pega aquí Total Control..."></textarea></div><div class="upload-zone"><h4>Archivo Total Control / TCIII</h4><input class="file-input" type="file" id="fileTC" accept=".xlsx,.xls,.xlsm,.csv,.txt"><div class="last-load" id="lastTC">Sin cargas registradas.</div><div style="margin-top:12px"><button class="btn primary" id="processTC">Procesar TC / TCIII</button></div></div></div></div>
         </div>
       </section>
@@ -1718,6 +1723,7 @@ async function processUrbano(){
       await window.UrbanoFirebase.syncMonths([...touched]);
     }
 
+    if(matched&&touched.size&&window.UrbanoFirebase)await window.UrbanoFirebase.finalCourier();
     const msg=`Urbano: ${matched} coincidencias · ${notFound} sin cruce · ${delivered} nuevas entregas · Firebase actualizado.`;
     $('lastUrbano').innerHTML=`<strong>Última carga:</strong> ${new Date().toLocaleString('es-EC')}<br>${esc(msg)}<br><span>${esc(audit.summary)}</span>`;
     toast(msg);
@@ -2107,7 +2113,14 @@ $('openPriority72').onclick=()=>{
 };
 $$('th.sortable').forEach(th=>th.onclick=()=>{const key=th.dataset.sort;if(sortState.key===key)sortState.dir=sortState.dir==='asc'?'desc':'asc';else sortState={key,dir:'asc'};renderOrders()});const FILTER_COLLAPSE_KEY='urbano_filters_collapsed';const setFilterPanel=collapsed=>{$('filterPanel').classList.toggle('collapsed',collapsed);$('toggleFilters').textContent=collapsed?'▸ Filtros':'▾ Filtros';localStorage.setItem(FILTER_COLLAPSE_KEY,collapsed?'1':'0');setTimeout(syncTableScrollbar,240)};$('toggleFilters').onclick=()=>setFilterPanel(!$('filterPanel').classList.contains('collapsed'));setFilterPanel(localStorage.getItem(FILTER_COLLAPSE_KEY)==='1');
 // Files & process
-$('fileOriflame').onchange=e=>stageFile('oriflame',e.target.files[0],'URBANO','lastOriflame');$('fileUrbano').onchange=e=>stageFile('urbano',e.target.files[0],'URBANO DATA','lastUrbano');$('fileTC').onchange=e=>stageFile('tc',e.target.files[0],['TCII','TC II','TCIII','TC III','TC','TOTAL CONTROL'],'lastTC');$('processOriflame').onclick=processOriflame;$('processUrbano').onclick=processUrbano;$('processTC').onclick=processTC;$('undoLastLoad').onclick=undoLastLoad;$('repairTcPollution').onclick=repairTcPollution;
+$('fileOriflame').onchange=e=>stageFile('oriflame',e.target.files[0],'URBANO','lastOriflame');$('fileUrbano').onchange=e=>stageFile('urbano',e.target.files[0],'URBANO DATA','lastUrbano');$('fileTC').onchange=e=>stageFile('tc',e.target.files[0],['TCII','TC II','TCIII','TC III','TC','TOTAL CONTROL'],'lastTC');const runPortalBase=action=>async()=>{
+ if(!window.UrbanoFirebase){toast('Espera la conexión con Firebase.','warn');return;}
+ const buttons=['processOriflame','processUrbano','processTC'].map($);
+ if(buttons.some(x=>x.disabled))return;
+ buttons.forEach(x=>x.disabled=true);
+ try{await window.UrbanoFirebase.runBase(action)}catch(e){toast(String(e?.message||e),'bad')}finally{buttons.forEach(x=>x.disabled=false)}
+};
+$('processOriflame').onclick=runPortalBase(processOriflame);$('processUrbano').onclick=runPortalBase(processUrbano);$('processTC').onclick=runPortalBase(processTC);$('undoLastLoad').onclick=undoLastLoad;$('repairTcPollution').onclick=repairTcPollution;
 [['oriflame','pasteOriflame','fileOriflame'],['urbano','pasteUrbano','fileUrbano'],['tc','pasteTC','fileTC']].forEach(([type,ta,fi])=>{$(ta).oninput=()=>{staged[type]=null;$(fi).value=''}});
 // Modal
 $('viewOriflameIssues').onclick=openOriflameIssues;
@@ -2165,7 +2178,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
 import {
   getFirestore, doc, setDoc, getDoc, collection, getDocs,
-  writeBatch, serverTimestamp, onSnapshot
+  writeBatch, serverTimestamp, onSnapshot, runTransaction, getDocFromServer, getDocsFromServer, query, where, orderBy, limit, Timestamp
 } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -2371,6 +2384,232 @@ async function ensureSelection(month){
     if(availableMonths[0])watchMonth(availableMonths[0]);
   }
 }
+// Piloto Distribución: cola de proyecciones reducidas, no bases auxiliares.
+// Cada paquete queda confirmado atómicamente junto con sus pedidos canónicos.
+const DP_CONFIG={apiKey:'AIzaSyDczABAPZMgxEothKSfeXMBPbQ9IkmVwQo',authDomain:'distribucion-b0ee1.firebaseapp.com',projectId:'distribucion-b0ee1',storageBucket:'distribucion-b0ee1.firebasestorage.app',messagingSenderId:'778400383934',appId:'1:778400383934:web:9192b990afcb338ba06fef'};
+const DP_LIMIT=3000;
+let dpDestination=null;
+const dpOutbox=()=>collection(db,'urbano_meta','portal_delta_v1','paquetes');
+const dpState=()=>doc(db,'urbano_meta','portal_delta_v1');
+function dpStable(v){if(Array.isArray(v))return '['+v.map(dpStable).join(',')+']';if(v&&typeof v==='object')return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+dpStable(v[k])).join(',')+'}';return JSON.stringify(v)}
+const dpSame=(a,b)=>dpStable(a)===dpStable(b);
+const dpProjection=(()=>{
+ function urbanoTrackingNumber(value){const v=String(value??'').trim().toUpperCase().replace(/\.0+$/,'');const m=v.match(/^(?:FLA)?(419000\d{1,24})$/);return m?m[1]:''}
+function compactMemberName(value){const parts=String(value??'').trim().replace(/\s+/g,' ').split(' ').filter(Boolean);if(parts.length<=2)return parts.join(' ');return [parts[0],parts.at(-1)].join(' ')}
+function shipmentTrackingGuide(p){if(p.courier!=='urbano')return String(p.trackingGuide||p.guide||'').trim();return urbanoTrackingNumber(p.trackingGuide)||urbanoTrackingNumber(p.guide)}
+function statusText(value){const raw=typeof value==='string'?value.trim().replace(/\s+/g,' '):'';if(!raw)return '';const key=raw.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();const patterns=[
+ /^REPORTADO ENTREGADO EN AGENCIA/,/^REPORTADO ENTREGADO EN APP/,/^REPORTADO ENTREGADO/,/^CERTIFICACION DE PRUEBA DE ENTREGA/,/^ENTREGA DIGITALIZADA/,/^DEVOLUCION\s*\/\s*ENTREGA/,/^NO ENTREGADO/,/^NO ENTREGADA/,/^ENTREGA (?:EXITOSA|EFECTIVA|REALIZADA|CONFIRMADA|COMPLETADA|FINALIZADA)/,/^RECIBIDO POR (?:CLIENTE|DESTINATARIO)/,/^DISPONIBLE EN AGENCIA/,/^RECIBIDO EN AGENCIA/,/^ARRIBO A AGENCIA/,/^INGRESANDO EN AGENCIA/,/^ENTREGADO EN (?:AGENCIA|OFICINA|ENLACE)/,/^ENTREGAD[OA]/,/^CON NOVEDAD/,/^NOVEDAD/,/^DEVOLUCION/,/^DEVUELT[OA]/,/^RETORNO/,/^RECHAZAD[OA]/,/^DIRECCION INCORRECTA/,/^VISITAD[OA]/,/^PENDIENTE DE (?:ENTREGA|RETIRO|RECOLECCION)/,/^PENDIENTE/,/^POR RECOLECTAR/,/^SOLICITUD DE SERVICIO/,/^EN BODEGA/,/^DESPACHADO A DESTINO/,/^ARRIBADO EN DESTINO/,/^SALIO (?:A RUTA|PARA ENTREGA)/,/^ZONA DE ENTREGA/,/^EN RUTA(?: DE ENTREGA)?/,/^EN DISTRIBUCION/,/^EN TRANSITO/,/^EMBARCANDO/,/^EN OPERATIVO/,/^OPERATIVO/,/^RECOLECTAD[OA]/,/^DESPACHAD[OA]/,/^EN PROCESO/,/^RECIBID[OA]/,/^EN AGENCIA/];
+ for(const re of patterns){const m=key.match(re);if(m&&(!key[m[0].length]||/[^A-Z0-9]/.test(key[m[0].length])))return raw.slice(0,m[0].length)}return 'Estado no clasificado';}
+const txt=v=>String(v??'').trim(), norm=v=>txt(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase(), code=v=>/^\d{5,15}$/.test(txt(v).replace(/\.0$/,''))?txt(v).replace(/\.0$/,''):'';
+function sourceMemberName(c,o){const fields=c==='servientrega'?['nombreSocio','tcNombreSocio','socioNombre','memberName']:c==='laar'?['nombreSocio','memberName']:['memberName','nombreSocio'];for(const k of fields){const v=typeof o[k]==='string'?o[k].trim():'';if(v)return compactMemberName(v.slice(0,120));}return ''}
+function day(v){let s=txt(v),m;if(v?.toDate)v=v.toDate();if(v instanceof Date&&!isNaN(v))return v.toISOString().slice(0,10);if((m=s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/)))return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');if((m=s.match(/^(\d{1,2})[\/\.\-](\d{1,2})[\/\.\-](\d{4})/)))return m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');if(/^\d+(\.\d+)?$/.test(s)&&+s>30000&&+s<90000)return new Date(Date.UTC(1899,11,30)+Math.floor(+s)*86400000).toISOString().slice(0,10);return ''}
+function normalize(c,o,closed=new Set()){
+ if(!o||o._deleted||o._active===false||o._testSync||o.archived||o._archived===true)return null;
+ const u=c==='urbano',g=txt(u?o.guide:o.guia),dist=txt(u?o.codDist:o.codDistr).replace(/\.0$/,''),rec=txt(u?o.recipient:(o.destinatarioOrigen||o.destinatario)),n=Number(dist),ch=norm(u?o.channel:o.canal),date=day(u?o.guideDate:o.fechaGuia),month=date.slice(0,7)||(/^\d{4}-\d{2}$/.test(txt(o.mes))?txt(o.mes):'');
+ if(!g||!month||closed.has(month))return null;
+ const officeName=/OF\.?\s*(SERVIENTREGA|LAAR|URBANO)|OFICINA|AGENCIA|CENTRO DE SERVICIO|SERVICE CENTRE/.test(norm(rec));
+ const agencyCode=(n>=500&&n<=599)||(n>=5000&&n<=5999)||(c!=='servientrega'&&n>=9000&&n<=9100)||(c==='laar'&&n>=800&&n<=899&&officeName);
+ const route=['HD','PUP','SPO'].includes(ch)?ch:(n>=600&&n<=799)?'SPO':(agencyCode||officeName)?'PUP':'HD';
+ const pickup=route!=='HD';
+ let member=code(o.socio)||code(o.tcSocio);if(!member&&route==='HD'&&dist.length>=5)member=code(dist);if(!member)return null;
+ // LAAR's authoritative nested value takes precedence over stale root fields.
+ let rawStatus=c==='laar'?(o.laarActual&&Object.prototype.hasOwnProperty.call(o.laarActual,'estadoLaar')?o.laarActual.estadoLaar:o.estadoLaar):o.status;
+ // Urbano shows ENTREGADO in its operational view when status is empty but a delivery date exists.
+ // Reuse the already-read source record; do not query or publish the delivery date.
+ if(u&&!txt(rawStatus)){
+  const delivery=day(o.deliveryDate),parsed=delivery?new Date(delivery+'T00:00:00Z'):null;
+  if(parsed&&!isNaN(parsed.getTime())&&parsed.toISOString().slice(0,10)===delivery)rawStatus='Entregado';
+ }
+ const memberName=sourceMemberName(c,o),urbanNumber=u?(urbanoTrackingNumber(o.wyb)||urbanoTrackingNumber(o.guide)):'';
+ // Do not publish free-form comments or recipient names. Only recognized agency-like labels.
+ return {member,entry:{courier:c,status:statusText(rawStatus),guide:g.slice(0,80),trackingGuide:u?urbanNumber:g.slice(0,80),...(u?{trackingGuideVerified:!!urbanNumber}:{}),order:txt(u?o.order:c==='laar'?o.pedido:o.numeroOrden).slice(0,60),date,month,pickup,route,agency:route==='PUP'&&officeName?rec.slice(0,160):'',...(memberName?{memberName}:{}),...(c==='servientrega'?{responsable:typeof o.responsable==='string'?o.responsable.trim().slice(0,80):''}:{})}};
+}
+
+ return o=>normalize('urbano',o);
+})();
+function dpJournalEvent(id,old,next){
+ const from=dpProjection(old),to=dpProjection(next);
+ if(dpSame(from,to))return null;
+ return {id:String(id),from,to};
+}
+function dpEntryKey(id,p){
+ const bytes=new TextEncoder().encode(id+'|'+p.guide+'|'+p.order);
+ return 'g'+Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+}
+const dpTrack=p=>String(p?.trackingGuide||p?.guide||'').trim().toUpperCase().replace(/^FLA/,'').match(/^419000\d{1,24}$/)?.[0]||'';
+const dpIdentity=(a,b)=>a&&b&&a.courier==='urbano'&&b.courier==='urbano'&&String(a.order||'')===String(b.order||'')&&(String(a.guide)===String(b.guide)||(dpTrack(a)&&dpTrack(a)===dpTrack(b)));
+function dpValidProjection(p){
+ if(p===null)return true;
+ if(!p||!/^\d{5,15}$/.test(p.member)||!p.entry||typeof p.entry!=='object')return false;
+ const e=p.entry,allowed=['courier','status','guide','trackingGuide','order','date','month','pickup','route','agency','memberName','trackingGuideVerified'];
+ if(Object.keys(e).some(k=>!allowed.includes(k)))return false;
+ if(e.courier!=='urbano'||!['HD','PUP','SPO'].includes(e.route)||e.pickup!==(e.route!=='HD'))return false;
+ if(typeof e.guide!=='string'||!e.guide||e.guide.length>80||typeof e.trackingGuide!=='string'||(e.trackingGuide!==''&&!/^419000\d{1,24}$/.test(e.trackingGuide))||e.trackingGuideVerified!==!!e.trackingGuide||typeof e.order!=='string'||e.order.length>60)return false;
+ if(typeof e.date!=='string'||e.date&&!/^\d{4}-\d{2}-\d{2}$/.test(e.date)||!/^\d{4}-\d{2}$/.test(e.month))return false;
+ if(e.date&&e.date.slice(0,7)!==e.month)return false;
+ if(typeof e.status!=='string'||e.status.length>100||typeof e.agency!=='string'||e.agency.length>160)return false;
+ if(e.memberName!==undefined&&(typeof e.memberName!=='string'||e.memberName.length>120))return false;
+ return true;
+}
+function dpMembers(events){return [...new Set(events.flatMap(e=>[e.from?.member,e.to?.member]).filter(Boolean))]}
+function dpApplyForMember(member,prior,events){
+ const entries={...prior};
+ for(const {id,from,to} of events){
+  if(from?.member===member&&(!to||to.member!==member||!dpIdentity(from.entry,to.entry))){
+   for(const [k,v] of Object.entries(entries))if(dpIdentity(v,from.entry))delete entries[k];
+  }
+  if(to?.member!==member)continue;
+  const p=to.entry;
+  const matches=Object.keys(entries).filter(k=>dpIdentity(entries[k],p));
+  if(!matches.length){entries[dpEntryKey(id,p)]=p;continue}
+  for(const k of matches){
+   const prev=entries[k],next={...prev,...p};
+   if(!p.status&&prev.status)next.status=prev.status;
+   if(!dpTrack(p)&&dpTrack(prev)){next.trackingGuide=dpTrack(prev);next.trackingGuideVerified=true}
+   entries[k]=next;
+  }
+ }
+ return entries;
+}
+// El respaldo solo aparece cuando se necesita. La preferencia local no concede permisos.
+const DP_RETRY_KEY='distribucion-urbano-retry-visible-v1';
+function dpRetryUI(show,persist=true){
+ const b=$('dpRetry');if(b){b.hidden=!show;if(show)b.style.removeProperty('display');else b.style.display='none';}
+ if(persist)try{localStorage.setItem(DP_RETRY_KEY,show?'1':'0')}catch{}
+}
+function dpRestoreRetryUI(){let show=false;try{show=localStorage.getItem(DP_RETRY_KEY)==='1'}catch{}dpRetryUI(show,false)}
+function dpMessage(msg,uid=''){
+ const el=$('dpStatus'),code=$('dpUid');
+ if(el)el.textContent=msg;
+ if(code){code.hidden=!uid;code.textContent=uid?'UID para autorizar este equipo: '+uid:''}
+}
+
+const dpLockRef=()=>doc(db,'urbano_meta','portal_delta_lock_v1');
+const DP_LEASE=180000;
+let dpToken='',dpLeaseError=null,dpLockBusy=false;
+function dpCheckLease(){if(!dpToken||dpLeaseError)throw Error('La carga ya no está autorizada; publicación pendiente.')}
+async function dpRunLocked(action){
+ if(dpLockBusy)throw Error('Ya hay una carga en ejecución.');
+ if(!cloudLoaded)throw Error('Espera a que Firebase confirme los datos del mes.');
+ dpLockBusy=true;
+ const token=crypto.randomUUID(),ref=dpLockRef();let renew=null,heartbeat=null,acquired=false;
+ try{
+  await ensureAuthReady();
+  await runTransaction(db,async tx=>{
+   const snap=await tx.get(ref),v=snap.data();
+   if(v?.token&&Number(v.until)>Date.now())throw Error('Otro equipo está procesando bases Urbano. Espera a que termine.');
+   tx.set(ref,{token,until:Date.now()+DP_LEASE});
+  });
+  acquired=true;dpToken=token;dpLeaseError=null;
+  heartbeat=setInterval(()=>{
+   if(renew||dpLeaseError)return;
+   renew=runTransaction(db,async tx=>{
+    const snap=await tx.get(ref);if(snap.data()?.token!==token||Number(snap.data()?.until)<=Date.now())throw Error('Bloqueo de carga vencido.');
+    tx.set(ref,{token,until:Date.now()+DP_LEASE});
+   }).catch(e=>{dpLeaseError=e}).finally(()=>{renew=null});
+  },45000);
+  return await action();
+ }finally{
+  clearInterval(heartbeat);if(renew)await renew;
+  if(acquired)try{await runTransaction(db,async tx=>{const snap=await tx.get(ref);if(snap.data()?.token===token)tx.set(ref,{token:'',until:0})})}catch(e){console.warn('El bloqueo vencerá automáticamente.',e)}
+  dpToken='';dpLeaseError=null;dpLockBusy=false;
+ }
+}
+async function dpConnect(){
+ if(!dpDestination){
+  const a=initializeApp(DP_CONFIG,'distribucion-emisor-urbano-v1');
+  dpDestination={auth:getAuth(a),db:getFirestore(a)};
+ }
+ const a=dpDestination.auth;
+ await setPersistence(a,browserLocalPersistence);
+ await new Promise((resolve,reject)=>{const off=onAuthStateChanged(a,()=>{queueMicrotask(()=>off());resolve()},reject)});
+ if(!a.currentUser)await signInAnonymously(a);
+ if(!a.currentUser?.isAnonymous)throw Error('Identidad del emisor no válida.');
+ try{await getDocFromServer(doc(dpDestination.db,'portal_push_state','urbano'))}
+ catch(e){dpRetryUI(true);dpMessage('Publicación pendiente. Autoriza este navegador en Firebase de Distribución y pulsa reintentar.',a.currentUser.uid);throw e}
+ return dpDestination.db;
+}
+async function dpPublishPacket(dest,events){
+ const members=dpMembers(events);if(members.length>240)throw Error('Paquete excede el límite de seguridad.');
+ return runTransaction(dest,async tx=>{
+  dpCheckLease();const refs=members.map(m=>doc(dest,'portal_urbano',m)),docs=await Promise.all(refs.map(r=>tx.get(r)));let writes=0;
+  for(let i=0;i<members.length;i++){
+   const prior=docs[i].exists()?(docs[i].data().entries||{}):{},entries=dpApplyForMember(members[i],prior,events);
+   if(dpSame(prior,entries))continue;
+   tx.set(refs[i],{entries,updatedAt:serverTimestamp()});writes++;
+  }
+  return {reads:members.length,writes};
+ });
+}
+async function dpVerifyLease(){
+ dpCheckLease();const lock=await getDocFromServer(dpLockRef());
+ if(!lock.exists()||lock.data().token!==dpToken||Number(lock.data().until)<=Date.now())throw Error('Bloqueo de carga perdido; reintenta la publicación.');
+}
+async function dpDrain(){
+ dpCheckLease();const dest=await dpConnect(),control=await getDocFromServer(dpState()),frontier=control.data()?.frontierAt;
+ if(!frontier){dpRetryUI(false);dpMessage('Equipo autorizado · todavía no hay una base courier final confirmada.');return;}
+ let packets=0,reads=0,writes=0,paused=false;
+ while(true){
+  dpCheckLease();
+  const q=await getDocsFromServer(query(dpOutbox(),where('pendingAt','>',Timestamp.fromMillis(0)),where('pendingAt','<=',frontier),orderBy('pendingAt'),limit(8)));
+  if(q.empty)break;
+  for(const d of q.docs){
+   dpCheckLease();const events=d.data().events;
+   if(!Array.isArray(events)||!events.length||d.data().version!==1||events.some(e=>typeof e.id!=='string'||!e.id||e.id.length>240||(!e.from&&!e.to)||!dpValidProjection(e.from)||!dpValidProjection(e.to)))throw Error('Paquete de publicación inválido. Se conservó el registro.');
+   if(reads+dpMembers(events).length>DP_LIMIT){paused=true;break;}
+   await dpVerifyLease();const result=await dpPublishPacket(dest,events);
+   reads+=result.reads;writes+=result.writes;
+   await setDoc(d.ref,{events:[],published:true,pendingAt:null,publishedAt:serverTimestamp()},{merge:true});
+   packets++;dpMessage('Distribución · '+packets+' paquetes confirmados · '+writes+' escrituras de socios.');
+  }
+  if(paused||q.size<8)break;
+ }
+ if(packets)await setDoc(doc(dest,'portal_push_state','urbano'),{lastSuccess:serverTimestamp(),packets,members:writes,complete:!paused});
+ dpRetryUI(paused);
+ dpMessage(paused?'Distribución · pausa preventiva: '+writes+' cambios publicados. Los pendientes se conservan para el siguiente cierre o reintento.':packets?'Distribución actualizada · '+writes+' escrituras de socios · '+reads+' lecturas de publicación.':'Distribución · sin cambios pendientes. 0 escrituras de socios.');
+}
+async function dpFinalCourier(){
+ try{
+  dpCheckLease();
+  await runTransaction(db,async tx=>{
+   dpCheckLease();const lock=await tx.get(dpLockRef());
+   if(!lock.exists()||lock.data().token!==dpToken||Number(lock.data().until)<=Date.now())throw Error('Bloqueo perdido; no se avanzó la publicación.');
+   tx.set(dpState(),{version:1,frontierAt:serverTimestamp()},{merge:true});
+  });
+  dpMessage('Publicando únicamente los cambios confirmados en Distribución…');
+  await dpDrain();
+ }catch(e){dpError(e)}
+}
+function dpError(e){
+ dpRetryUI(true);console.warn('Publicación Distribución pendiente',e);const uid=dpDestination?.auth?.currentUser?.uid||'';
+ if(String(e?.code||'').includes('permission-denied'))dpMessage('La carga original está confirmada. Distribución pendiente: autoriza este equipo y pulsa reintentar.',uid);
+ else dpMessage('Distribución pendiente · '+String(e?.message||e).slice(0,200)+'. La carga original no se revierte.',uid);
+}
+// Compare only canonical blocks from the touched month, not any imported raw workbook.
+// Keep historical entries that are absent from the new working set, matching portal behavior.
+function dpMonthEvents(month,priorBuckets,buckets){
+ const prior=new Map();
+ for(const d of priorBuckets)if(d.exists())for(const o of d.data().orders||[]){const guide=String(o.guide||'');if(guide)prior.set(guide,o);}
+ const events=[];
+ for(const [id,orders] of buckets)for(const o of orders){
+  const e=dpJournalEvent(month+'/'+id,prior.get(String(o.guide||''))||null,o);if(e)events.push(e);
+ }
+ return events;
+}
+async function dpCommitMonth(month,buckets){
+ await runTransaction(db,async tx=>{
+  dpCheckLease();const lock=await tx.get(dpLockRef());
+  if(!lock.exists()||lock.data().token!==dpToken||Number(lock.data().until)<=Date.now())throw Error('Bloqueo de carga vencido.');
+  const refs=[...buckets.keys()].map(id=>doc(db,'urbano_months',month,'buckets',id));
+  const prior=await Promise.all(refs.map(ref=>tx.get(ref)));
+  const events=dpMonthEvents(month,prior,buckets);
+  let j=0;
+  for(const [id,orders] of buckets)tx.set(refs[j++],{orders:cleanForFirestore(orders),updatedAt:serverTimestamp(),updatedBy:currentUser.uid});
+  tx.set(doc(db,'urbano_months',month),{month,orderCount:[...buckets.values()].reduce((n,a)=>n+a.length,0),updatedAt:serverTimestamp(),updatedBy:currentUser.uid},{merge:true});
+  for(let i=0;i<events.length;i+=120)tx.set(doc(dpOutbox()),{version:1,events:events.slice(i,i+120),pendingAt:serverTimestamp()});
+ });
+}
+
 function buildBuckets(month){
   const map=new Map();
   for(let i=0;i<BUCKET_COUNT;i++)map.set('b'+String(i).padStart(2,'0'),[]);
@@ -2388,6 +2627,8 @@ async function syncMonth(month){
   setSync('syncing',`Firebase: guardando ${month}`);
 
   const buckets=buildBuckets(month);
+  if(dpToken)await dpCommitMonth(month,buckets);
+  else{
   const batch=writeBatch(db);
 
   for(const [id,orders] of buckets){
@@ -2406,6 +2647,7 @@ async function syncMonth(month){
   },{merge:true});
 
   await batch.commit();
+  }
 
   loadedMonths.add(month);
 
@@ -2524,6 +2766,8 @@ window.UrbanoFirebase={
   loadMonth,
   syncMonth,
   syncMonths,
+  runBase:dpRunLocked,
+  finalCourier:dpFinalCourier,
   deleteMonth,
   saveOrder,
   saveConfig,
@@ -2531,6 +2775,11 @@ window.UrbanoFirebase={
   watchMonth
 };
 
+dpRestoreRetryUI();
+$('dpRetry').addEventListener('click',async()=>{
+ const b=$('dpRetry');if(b.disabled)return;b.disabled=true;
+ try{await dpRunLocked(async()=>{dpMessage('Comprobando publicación confirmada…');await dpDrain()})}catch(e){dpError(e)}finally{b.disabled=false}
+});
 await setPersistence(auth,browserLocalPersistence).catch(()=>{});
 
 
